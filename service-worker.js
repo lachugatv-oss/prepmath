@@ -1,4 +1,4 @@
-const CACHE_NAME = "prepmath-v2";
+const CACHE_NAME = "prepmath-v3";
 
 const APP_FILES = [
     "./",
