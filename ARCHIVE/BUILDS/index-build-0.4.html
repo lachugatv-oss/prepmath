@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>PREP MATH</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0d0d0d;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+}
+
+.eyebrow {
+    color: #888;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 34px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+h3 {
+    margin: 24px 0 4px;
+    font-size: 16px;
+}
+
+.subtitle {
+    color: #999;
+    margin-top: 8px;
+    margin-bottom: 32px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.card p {
+    color: #999;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    color: #aaa;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    padding: 15px;
+    background: #0d0d0d;
+    color: #eee;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+button {
+    margin-top: 16px;
+    background: #222;
+    border-color: #555;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    background: #333;
+}
+
+.secondary {
+    background: #171717;
+}
+
+.danger {
+    border-color: #666;
+    color: #ccc;
+}
+
+.ingredient-row {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.8fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.ingredient-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.ingredient-actions button {
+    flex: 1;
+}
+
+.converter-grid,
+.batch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.result {
+    margin-top: 18px;
+    padding: 16px;
+    background: #0d0d0d;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #aaa;
+}
+
+.result strong {
+    color: #eee;
+    font-size: 27px;
+}
+
+.scaled-item {
+    border-top: 1px solid #292929;
+    padding: 12px 0;
+}
+
+.scaled-item:first-child {
+    border-top: 0;
+}
+
+.scaled-name {
+    color: #aaa;
+}
+
+.scaled-value {
+    color: #eee;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.big-number {
+    display: block;
+    color: #eee;
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.batch-summary {
+    border-top: 1px solid #292929;
+    padding: 13px 0;
+}
+
+.batch-summary:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.summary-label {
+    color: #888;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.summary-value {
+    color: #eee;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 3px;
+}
+
+.note {
+    margin-top: 14px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.status {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid #292929;
+    color: #666;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+
+    .ingredient-row,
+    .converter-grid,
+    .batch-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="eyebrow">
+    NODE ZERO // KITCHEN SYSTEMS
+</div>
+
+<h1>PREP MATH</h1>
+
+<div class="subtitle">
+    Kitchen math built for working cooks.
+</div>
+
+
+<!-- =========================
+     RECIPE SCALER
+========================= -->
+
+<div class="card">
+
+<h2>Recipe Scaling</h2>
+
+<p>
+    Scale a complete recipe from its
+    original yield to the production
+    quantity you actually need.
+</p>
+
+<div class="batch-grid">
+
+<div>
+
+<label for="originalYield">
+    Original Yield
+</label>
+
+<input
+    id="originalYield"
+    type="number"
+    inputmode="decimal"
+    placeholder="Example: 24"
+>
+
+</div>
+
+<div>
+
+<label for="targetYield">
+    Target Yield
+</label>
+
+<input
+    id="targetYield"
+    type="number"
+    inputmode="decimal"
+    placeholder="Example: 60"
+>
+
+</div>
+
+</div>
+
+
+<label>
+    Ingredients
+</label>
+
+<div id="ingredientList"></div>
+
+
+<div class="ingredient-actions">
+
+<button
+    class="secondary"
+    onclick="addIngredientRow()"
+>
+    + ADD INGREDIENT
+</button>
+
+<button
+    class="danger"
+    onclick="clearIngredients()"
+>
+    CLEAR
+</button>
+
+</div>
+
+
+<button onclick="calculateScale()">
+    CALCULATE RECIPE
+</button>
+
+
+<div
+    id="scaleResult"
+    class="result"
+>
+    Enter yields and ingredients to calculate.
+</div>
+
+</div>
+
+
+<!-- =========================
+     CONVERSIONS
+========================= -->
+
+<div class="card">
+
+<h2>Conversions</h2>
+
+<p>
+    Convert common kitchen weights,
+    volumes, and temperatures.
+</p>
+
+
+<label for="conversionType">
+    Conversion Type
+</label>
+
+<select
+    id="conversionType"
+    onchange="loadConversionUnits()"
+>
+
+<option value="weight">
+    Weight
+</option>
+
+<option value="volume">
+    Volume
+</option>
+
+<option value="temperature">
+    Temperature
+</option>
+
+</select>
+
+
+<label for="conversionAmount">
+    Amount
+</label>
+
+<input
+    id="conversionAmount"
+    type="number"
+    inputmode="decimal"
+    placeholder="Enter amount"
+>
+
+
+<div class="converter-grid">
+
+<div>
+
+<label for="fromUnit">
+    From
+</label>
+
+<select id="fromUnit"></select>
+
+</div>
+
+
+<div>
+
+<label for="toUnit">
+    To
+</label>
+
+<select id="toUnit"></select>
+
+</div>
+
+</div>
+
+
+<button onclick="convertMeasurement()">
+    CONVERT
+</button>
+
+
+<div
+    id="conversionResult"
+    class="result"
+>
+    Enter a measurement to convert.
+</div>
+
+
+<div class="note">
+    Weight and volume remain separate because
+    accurate weight-to-volume conversion depends
+    on the density of the ingredient.
+</div>
+
+</div>
+
+
+<!-- =========================
+     BATCH MATH
+========================= -->
+
+<div class="card">
+
+<h2>Batch Math</h2>
+
+<p>
+    Figure out production quantities,
+    number of batches, portions, and
+    container requirements.
+</p>
+
+
+<h3>Production Target</h3>
+
+<div class="batch-grid">
+
+<div>
+
+<label for="neededPortions">
+    Portions Needed
+</label>
+
+<input
+    id="neededPortions"
+    type="number"
+    inputmode="numeric"
+    placeholder="Example: 175"
+>
+
+</div>
+
+
+<div>
+
+<label for="bufferPercent">
+    Production Buffer %
+</label>
+
+<input
+    id="bufferPercent"
+    type="number"
+    inputmode="decimal"
+    value="0"
+    placeholder="Example: 5"
+>
+
+</div>
+
+</div>
+
+
+<h3>Batch Yield</h3>
+
+<label for="batchYield">
+    Portions Per Batch
+</label>
+
+<input
+    id="batchYield"
+    type="number"
+    inputmode="decimal"
+    placeholder="Example: 40"
+>
+
+
+<h3>Pan / Container Yield</h3>
+
+<label for="panYield">
+    Portions Per Pan / Container
+</label>
+
+<input
+    id="panYield"
+    type="number"
+    inputmode="decimal"
+    placeholder="Example: 20"
+>
+
+
+<button onclick="calculateBatchMath()">
+    CALCULATE PRODUCTION
+</button>
+
+
+<div
+    id="batchResult"
+    class="result"
+>
+    Enter your production numbers.
+</div>
+
+
+<div class="note">
+    PREP MATH always rounds full batches and
+    containers upward so production does not
+    come up short.
+</div>
+
+</div>
+
+
+<div class="status">
+    PREP MATH // LOCAL BUILD 0.4
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   RECIPE SCALER
+========================= */
+
+function addIngredientRow() {
+
+    const list =
+        document.getElementById(
+            "ingredientList"
+        );
+
+    const row =
+        document.createElement("div");
+
+    row.className =
+        "ingredient-row";
+
+    row.innerHTML = `
+
+        <input
+            class="ingredient-name"
+            type="text"
+            placeholder="Ingredient"
+        >
+
+        <input
+            class="ingredient-amount"
+            type="number"
+            inputmode="decimal"
+            placeholder="Amount"
+        >
+
+        <select class="ingredient-unit">
+
+            <option value="lb">lb</option>
+            <option value="oz">oz</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+
+            <option value="gal">gal</option>
+            <option value="qt">qt</option>
+            <option value="pt">pt</option>
+            <option value="cup">cup</option>
+
+            <option value="fl oz">fl oz</option>
+            <option value="tbsp">tbsp</option>
+            <option value="tsp">tsp</option>
+
+            <option value="each">each</option>
+
+        </select>
+    `;
+
+    list.appendChild(row);
+}
+
+
+function clearIngredients() {
+
+    if (!confirm("Clear all ingredients?")) {
+        return;
+    }
+
+    document.getElementById(
+        "ingredientList"
+    ).innerHTML = "";
+
+    addIngredientRow();
+}
+
+
+function calculateScale() {
+
+    const original =
+        Number(
+            document.getElementById(
+                "originalYield"
+            ).value
+        );
+
+    const target =
+        Number(
+            document.getElementById(
+                "targetYield"
+            ).value
+        );
+
+    const result =
+        document.getElementById(
+            "scaleResult"
+        );
+
+
+    if (
+        original <= 0 ||
+        target <= 0
+    ) {
+
+        result.textContent =
+            "Enter valid original and target yields.";
+
+        return;
+    }
+
+
+    const multiplier =
+        target / original;
+
+
+    const names =
+        document.querySelectorAll(
+            ".ingredient-name"
+        );
+
+    const amounts =
+        document.querySelectorAll(
+            ".ingredient-amount"
+        );
+
+    const units =
+        document.querySelectorAll(
+            ".ingredient-unit"
+        );
+
+
+    let ingredientResults = "";
+
+
+    for (
+        let i = 0;
+        i < amounts.length;
+        i++
+    ) {
+
+        const amount =
+            Number(
+                amounts[i].value
+            );
+
+        if (amount <= 0) {
+            continue;
+        }
+
+
+        const name =
+            names[i].value.trim()
+            || "Ingredient";
+
+        const unit =
+            units[i].value;
+
+        const scaled =
+            amount *
+            multiplier;
+
+
+        ingredientResults += `
+
+            <div class="scaled-item">
+
+                <div class="scaled-name">
+                    ${escapeHtml(name)}
+                </div>
+
+                <div class="scaled-value">
+                    ${formatNumber(scaled)}
+                    ${unit}
+                </div>
+
+            </div>
+        `;
+    }
+
+
+    let html = `
+
+        Scale Factor<br>
+
+        <strong>
+            ${formatNumber(multiplier)}×
+        </strong>
+    `;
+
+
+    if (ingredientResults) {
+
+        html +=
+            "<br><br>" +
+            ingredientResults;
+
+    } else {
+
+        html += `
+
+            <br><br>
+
+            Add ingredient amounts to
+            calculate the scaled recipe.
+        `;
+    }
+
+
+    result.innerHTML =
+        html;
+}
+
+
+/* =========================
+   CONVERSIONS
+========================= */
+
+const conversionUnits = {
+
+    weight: {
+
+        lb: {
+            label: "Pounds (lb)",
+            base: 453.59237
+        },
+
+        oz: {
+            label: "Ounces (oz)",
+            base: 28.349523125
+        },
+
+        g: {
+            label: "Grams (g)",
+            base: 1
+        },
+
+        kg: {
+            label: "Kilograms (kg)",
+            base: 1000
+        }
+
+    },
+
+
+    volume: {
+
+        gal: {
+            label: "Gallons (gal)",
+            base: 3785.411784
+        },
+
+        qt: {
+            label: "Quarts (qt)",
+            base: 946.352946
+        },
+
+        pt: {
+            label: "Pints (pt)",
+            base: 473.176473
+        },
+
+        cup: {
+            label: "Cups",
+            base: 236.5882365
+        },
+
+        floz: {
+            label: "Fluid Ounces (fl oz)",
+            base: 29.5735295625
+        },
+
+        tbsp: {
+            label: "Tablespoons (tbsp)",
+            base: 14.78676478125
+        },
+
+        tsp: {
+            label: "Teaspoons (tsp)",
+            base: 4.92892159375
+        },
+
+        ml: {
+            label: "Milliliters (mL)",
+            base: 1
+        },
+
+        l: {
+            label: "Liters (L)",
+            base: 1000
+        }
+
+    }
+
+};
+
+
+function loadConversionUnits() {
+
+    const type =
+        document.getElementById(
+            "conversionType"
+        ).value;
+
+    const from =
+        document.getElementById(
+            "fromUnit"
+        );
+
+    const to =
+        document.getElementById(
+            "toUnit"
+        );
+
+
+    from.innerHTML = "";
+    to.innerHTML = "";
+
+
+    if (type === "temperature") {
+
+        const temperatures = [
+            ["f", "Fahrenheit (°F)"],
+            ["c", "Celsius (°C)"]
+        ];
+
+
+        temperatures.forEach(item => {
+
+            from.add(
+                new Option(
+                    item[1],
+                    item[0]
+                )
+            );
+
+            to.add(
+                new Option(
+                    item[1],
+                    item[0]
+                )
+            );
+        });
+
+
+        from.value = "f";
+        to.value = "c";
+
+        return;
+    }
+
+
+    const units =
+        conversionUnits[type];
+
+
+    Object.keys(units)
+        .forEach(key => {
+
+            from.add(
+                new Option(
+                    units[key].label,
+                    key
+                )
+            );
+
+            to.add(
+                new Option(
+                    units[key].label,
+                    key
+                )
+            );
+        });
+
+
+    if (type === "weight") {
+
+        from.value = "lb";
+        to.value = "oz";
+
+    } else {
+
+        from.value = "qt";
+        to.value = "cup";
+    }
+}
+
+
+function convertMeasurement() {
+
+    const type =
+        document.getElementById(
+            "conversionType"
+        ).value;
+
+    const amountInput =
+        document.getElementById(
+            "conversionAmount"
+        );
+
+    const amount =
+        Number(amountInput.value);
+
+    const from =
+        document.getElementById(
+            "fromUnit"
+        ).value;
+
+    const to =
+        document.getElementById(
+            "toUnit"
+        ).value;
+
+    const result =
+        document.getElementById(
+            "conversionResult"
+        );
+
+
+    if (amountInput.value === "") {
+
+        result.textContent =
+            "Enter an amount.";
+
+        return;
+    }
+
+
+    let converted;
+
+
+    if (type === "temperature") {
+
+        if (from === to) {
+
+            converted = amount;
+
+        } else if (
+            from === "f" &&
+            to === "c"
+        ) {
+
+            converted =
+                (amount - 32) *
+                5 / 9;
+
+        } else {
+
+            converted =
+                amount *
+                9 / 5 +
+                32;
+        }
+
+
+        const symbol =
+            to === "f"
+            ? "°F"
+            : "°C";
+
+
+        result.innerHTML = `
+
+            Result
+
+            <span class="big-number">
+                ${formatNumber(converted)}
+                ${symbol}
+            </span>
+        `;
+
+        return;
+    }
+
+
+    const units =
+        conversionUnits[type];
+
+    const baseAmount =
+        amount *
+        units[from].base;
+
+    converted =
+        baseAmount /
+        units[to].base;
+
+
+    result.innerHTML = `
+
+        Result
+
+        <span class="big-number">
+            ${formatNumber(converted)}
+            ${getShortUnit(type, to)}
+        </span>
+    `;
+}
+
+
+function getShortUnit(
+    type,
+    unit
+) {
+
+    if (type === "weight") {
+        return unit;
+    }
+
+
+    const labels = {
+
+        gal: "gal",
+        qt: "qt",
+        pt: "pt",
+        cup: "cups",
+        floz: "fl oz",
+        tbsp: "tbsp",
+        tsp: "tsp",
+        ml: "mL",
+        l: "L"
+
+    };
+
+
+    return labels[unit];
+}
+
+
+/* =========================
+   BATCH MATH
+========================= */
+
+function calculateBatchMath() {
+
+    const portions =
+        Number(
+            document.getElementById(
+                "neededPortions"
+            ).value
+        );
+
+    const buffer =
+        Number(
+            document.getElementById(
+                "bufferPercent"
+            ).value
+        ) || 0;
+
+    const batchYield =
+        Number(
+            document.getElementById(
+                "batchYield"
+            ).value
+        );
+
+    const panYield =
+        Number(
+            document.getElementById(
+                "panYield"
+            ).value
+        );
+
+    const result =
+        document.getElementById(
+            "batchResult"
+        );
+
+
+    if (portions <= 0) {
+
+        result.textContent =
+            "Enter the number of portions needed.";
+
+        return;
+    }
+
+
+    if (buffer < 0) {
+
+        result.textContent =
+            "Production buffer cannot be negative.";
+
+        return;
+    }
+
+
+    const exactTarget =
+        portions *
+        (1 + buffer / 100);
+
+    const targetPortions =
+        Math.ceil(exactTarget);
+
+
+    let html = `
+
+        <div class="batch-summary">
+
+            <div class="summary-label">
+                BASE NEED
+            </div>
+
+            <div class="summary-value">
+                ${formatNumber(portions)}
+                portions
+            </div>
+
+        </div>
+
+
+        <div class="batch-summary">
+
+            <div class="summary-label">
+                PRODUCTION TARGET
+            </div>
+
+            <div class="summary-value">
+                ${formatNumber(targetPortions)}
+                portions
+            </div>
+
+        </div>
+    `;
+
+
+    if (buffer > 0) {
+
+        const extra =
+            targetPortions -
+            portions;
+
+
+        html += `
+
+            <div class="batch-summary">
+
+                <div class="summary-label">
+                    BUFFER
+                </div>
+
+                <div class="summary-value">
+                    +${formatNumber(extra)}
+                    portions
+                </div>
+
+            </div>
+        `;
+    }
+
+
+    if (batchYield > 0) {
+
+        const exactBatches =
+            targetPortions /
+            batchYield;
+
+        const fullBatches =
+            Math.ceil(
+                exactBatches
+            );
+
+        const produced =
+            fullBatches *
+            batchYield;
+
+        const overage =
+            produced -
+            targetPortions;
+
+
+        html += `
+
+            <div class="batch-summary">
+
+                <div class="summary-label">
+                    BATCHES REQUIRED
+                </div>
+
+                <div class="summary-value">
+                    ${fullBatches}
+                    batch${fullBatches === 1 ? "" : "es"}
+                </div>
+
+                <div class="note">
+                    Exact requirement:
+                    ${formatNumber(exactBatches)}
+                    batches
+                </div>
+
+            </div>
+
+
+            <div class="batch-summary">
+
+                <div class="summary-label">
+                    FULL-BATCH PRODUCTION
+                </div>
+
+                <div class="summary-value">
+                    ${formatNumber(produced)}
+                    portions
+                </div>
+
+                <div class="note">
+                    ${formatNumber(overage)}
+                    portions above target
+                </div>
+
+            </div>
+        `;
+    }
+
+
+    if (panYield > 0) {
+
+        const exactPans =
+            targetPortions /
+            panYield;
+
+        const pans =
+            Math.ceil(
+                exactPans
+            );
+
+        const panCapacity =
+            pans *
+            panYield;
+
+
+        html += `
+
+            <div class="batch-summary">
+
+                <div class="summary-label">
+                    PANS / CONTAINERS
+                </div>
+
+                <div class="summary-value">
+                    ${pans}
+                    total
+                </div>
+
+                <div class="note">
+                    ${formatNumber(panYield)}
+                    portions each ·
+                    ${formatNumber(panCapacity)}
+                    total capacity
+                </div>
+
+            </div>
+        `;
+    }
+
+
+    if (
+        batchYield <= 0 &&
+        panYield <= 0
+    ) {
+
+        html += `
+
+            <div class="note">
+                Add a batch yield or pan yield
+                for production calculations.
+            </div>
+        `;
+    }
+
+
+    result.innerHTML =
+        html;
+}
+
+
+/* =========================
+   UTILITIES
+========================= */
+
+function formatNumber(value) {
+
+    if (
+        Math.abs(
+            value -
+            Math.round(value)
+        ) < 0.000001
+    ) {
+
+        return Math.round(
+            value
+        ).toString();
+    }
+
+
+    if (
+        Math.abs(value) >= 100
+    ) {
+
+        return value
+            .toFixed(2)
+            .replace(/0+$/, "")
+            .replace(/\.$/, "");
+    }
+
+
+    return value
+        .toFixed(3)
+        .replace(/0+$/, "")
+        .replace(/\.$/, "");
+}
+
+
+function escapeHtml(text) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+    div.textContent =
+        text;
+
+    return div.innerHTML;
+}
+
+
+/* =========================
+   STARTUP
+========================= */
+
+addIngredientRow();
+addIngredientRow();
+addIngredientRow();
+
+loadConversionUnits();
+
+</script>
+
+</body>
+</html>

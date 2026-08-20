@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PREP MATH</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0d0d0d;
+            color: #eeeeee;
+            font-family: Arial, sans-serif;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 24px 18px 60px;
+        }
+
+        .eyebrow {
+            color: #888888;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 34px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #999999;
+            margin-top: 8px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: #151515;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            color: #999999;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 6px;
+            color: #aaaaaa;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #0d0d0d;
+            color: #eeeeee;
+            border: 1px solid #444444;
+            border-radius: 8px;
+            font-size: 17px;
+        }
+
+        button {
+            margin-top: 16px;
+            background: #222222;
+            border-color: #555555;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:active {
+            background: #333333;
+        }
+
+        .secondary {
+            background: #171717;
+        }
+
+        .danger {
+            border-color: #666666;
+            color: #cccccc;
+        }
+
+        .ingredient-row {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 0.8fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .ingredient-row input,
+        .ingredient-row select {
+            margin: 0;
+        }
+
+        .ingredient-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .ingredient-actions button {
+            flex: 1;
+        }
+
+        .result {
+            margin-top: 18px;
+            padding: 16px;
+            background: #0d0d0d;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            color: #aaaaaa;
+        }
+
+        .result strong {
+            color: #eeeeee;
+            font-size: 27px;
+        }
+
+        .scaled-item {
+            border-top: 1px solid #292929;
+            padding: 12px 0;
+        }
+
+        .scaled-item:first-child {
+            border-top: 0;
+        }
+
+        .scaled-name {
+            color: #aaaaaa;
+        }
+
+        .scaled-value {
+            color: #eeeeee;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .status {
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid #292929;
+            color: #666666;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .ingredient-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="eyebrow">
+        NODE ZERO // KITCHEN SYSTEMS
+    </div>
+
+    <h1>PREP MATH</h1>
+
+    <div class="subtitle">
+        Kitchen math built for working cooks.
+    </div>
+
+
+    <div class="card">
+
+        <h2>Recipe Scaling</h2>
+
+        <p>
+            Enter your original yield, target yield,
+            and as many ingredients as you need.
+        </p>
+
+        <label for="originalYield">
+            Original Yield
+        </label>
+
+        <input
+            id="originalYield"
+            type="number"
+            inputmode="decimal"
+            placeholder="Example: 24"
+        >
+
+        <label for="targetYield">
+            Target Yield
+        </label>
+
+        <input
+            id="targetYield"
+            type="number"
+            inputmode="decimal"
+            placeholder="Example: 60"
+        >
+
+
+        <label>
+            Ingredients
+        </label>
+
+        <div id="ingredientList"></div>
+
+
+        <div class="ingredient-actions">
+
+            <button
+                class="secondary"
+                onclick="addIngredientRow()"
+            >
+                + ADD INGREDIENT
+            </button>
+
+            <button
+                class="danger"
+                onclick="clearIngredients()"
+            >
+                CLEAR
+            </button>
+
+        </div>
+
+
+        <button onclick="calculateScale()">
+            CALCULATE RECIPE
+        </button>
+
+
+        <div
+            id="scaleResult"
+            class="result"
+        >
+            Enter yields and ingredients to calculate.
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Conversions</h2>
+
+        <p>
+            Weight, volume, temperature,
+            and common kitchen measurements.
+        </p>
+
+        <button disabled>
+            COMING NEXT
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Batch Math</h2>
+
+        <p>
+            Portions, pan yields, production
+            quantities, and prep calculations.
+        </p>
+
+        <button disabled>
+            COMING SOON
+        </button>
+
+    </div>
+
+
+    <div class="status">
+        PREP MATH // LOCAL BUILD 0.2
+    </div>
+
+</div>
+
+
+<script>
+
+let ingredientCounter = 0;
+
+
+function addIngredientRow() {
+
+    ingredientCounter++;
+
+    const list =
+        document.getElementById(
+            "ingredientList"
+        );
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+    row.className =
+        "ingredient-row";
+
+    row.innerHTML = `
+
+        <input
+            class="ingredient-name"
+            type="text"
+            placeholder="Ingredient"
+        >
+
+        <input
+            class="ingredient-amount"
+            type="number"
+            inputmode="decimal"
+            placeholder="Amount"
+        >
+
+        <select class="ingredient-unit">
+
+            <option value="lb">lb</option>
+            <option value="oz">oz</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+
+            <option value="gal">gal</option>
+            <option value="qt">qt</option>
+            <option value="pt">pt</option>
+            <option value="cup">cup</option>
+
+            <option value="fl oz">fl oz</option>
+            <option value="tbsp">tbsp</option>
+            <option value="tsp">tsp</option>
+
+            <option value="each">each</option>
+
+        </select>
+    `;
+
+    list.appendChild(row);
+}
+
+
+function clearIngredients() {
+
+    const answer =
+        confirm(
+            "Clear all ingredients?"
+        );
+
+    if (!answer) {
+        return;
+    }
+
+    document.getElementById(
+        "ingredientList"
+    ).innerHTML = "";
+
+    ingredientCounter = 0;
+
+    addIngredientRow();
+}
+
+
+function calculateScale() {
+
+    const original =
+        Number(
+            document.getElementById(
+                "originalYield"
+            ).value
+        );
+
+    const target =
+        Number(
+            document.getElementById(
+                "targetYield"
+            ).value
+        );
+
+    const result =
+        document.getElementById(
+            "scaleResult"
+        );
+
+
+    if (
+        original <= 0 ||
+        target <= 0
+    ) {
+
+        result.textContent =
+            "Enter valid original and target yields.";
+
+        return;
+    }
+
+
+    const multiplier =
+        target / original;
+
+
+    const names =
+        document.querySelectorAll(
+            ".ingredient-name"
+        );
+
+    const amounts =
+        document.querySelectorAll(
+            ".ingredient-amount"
+        );
+
+    const units =
+        document.querySelectorAll(
+            ".ingredient-unit"
+        );
+
+
+    let ingredientResults = "";
+
+
+    for (
+        let i = 0;
+        i < amounts.length;
+        i++
+    ) {
+
+        const amount =
+            Number(
+                amounts[i].value
+            );
+
+        if (amount <= 0) {
+            continue;
+        }
+
+
+        const name =
+            names[i].value.trim()
+            || "Ingredient";
+
+
+        const unit =
+            units[i].value;
+
+
+        const scaled =
+            amount *
+            multiplier;
+
+
+        ingredientResults += `
+
+            <div class="scaled-item">
+
+                <div class="scaled-name">
+                    ${escapeHtml(name)}
+                </div>
+
+                <div class="scaled-value">
+                    ${formatNumber(scaled)}
+                    ${unit}
+                </div>
+
+            </div>
+        `;
+    }
+
+
+    let html = `
+
+        Scale Factor<br>
+
+        <strong>
+            ${multiplier.toFixed(3)}×
+        </strong>
+    `;
+
+
+    if (ingredientResults) {
+
+        html +=
+            "<br><br>" +
+            ingredientResults;
+
+    } else {
+
+        html += `
+
+            <br><br>
+
+            Add ingredient amounts
+            to calculate the scaled recipe.
+        `;
+    }
+
+
+    result.innerHTML =
+        html;
+}
+
+
+function formatNumber(value) {
+
+    if (
+        Math.abs(
+            value -
+            Math.round(value)
+        ) < 0.000001
+    ) {
+
+        return Math.round(
+            value
+        ).toString();
+    }
+
+
+    return value
+        .toFixed(3)
+        .replace(
+            /0+$/,
+            ""
+        )
+        .replace(
+            /\.$/,
+            ""
+        );
+}
+
+
+function escapeHtml(text) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+    div.textContent =
+        text;
+
+    return div.innerHTML;
+}
+
+
+/*
+Start with three ingredient rows.
+*/
+
+addIngredientRow();
+addIngredientRow();
+addIngredientRow();
+
+</script>
+
+</body>
+</html>

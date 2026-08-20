@@ -1,0 +1,72 @@
+PREP//MATH 0.22 — RELEASE CANDIDATE CHECKLIST
+
+DO NOT SUBMIT TO GOOGLE PLAY UNTIL THESE PASS.
+
+CORE
+[ ] Convert: weight
+[ ] Convert: volume
+[ ] Convert: temperature
+[ ] Scale
+[ ] Portion
+[ ] Batch
+[ ] Metric and US-unit edge cases checked
+
+OFFLINE
+[ ] Open app online once
+[ ] Turn on airplane mode
+[ ] Close app completely
+[ ] Reopen PREP//MATH
+[ ] All four calculators work offline
+
+HOME / NAVIGATION
+[ ] Approved home artwork is undistorted
+[ ] F1 Convert opens correctly
+[ ] F2 Scale opens correctly
+[ ] F3 Portion opens correctly
+[ ] F4 Batch opens correctly
+[ ] F5 About opens correctly
+[ ] F6 Support opens correctly
+[ ] F7 Settings opens correctly
+[ ] Back buttons return correctly
+
+SETTINGS
+[ ] Keep Screen Awake
+[ ] Default Weight
+[ ] Default Volume
+[ ] Default Temperature
+[ ] Haptic Feedback
+[ ] Remember Last Units
+[ ] Reset Local Settings
+[ ] Settings survive app restart
+
+SUPPORT
+[ ] $2 opens Cash App $secondwavey with correct amount
+[ ] $5 opens Cash App $secondwavey with correct amount
+[ ] $10 opens Cash App $secondwavey with correct amount
+[ ] Return to PREP//MATH works normally
+[ ] No paid feature or entitlement is granted
+
+PHONE / KITCHEN USE
+[ ] No accidental home-screen scrolling
+[ ] No accidental zoom while tapping quickly
+[ ] Controls usable one-handed
+[ ] Text readable at normal phone brightness
+[ ] Test with airplane mode in actual kitchen conditions
+
+INSTALL
+[ ] App installs to home screen
+[ ] PREP//MATH icon displays correctly
+[ ] Launches standalone
+[ ] Portrait orientation works correctly
+[ ] Existing installed version updates to 0.22
+
+RELEASE FILES
+[ ] index.html
+[ ] service-worker.js
+[ ] manifest.json
+[ ] home-mockup-clean.png
+[ ] icon-192.png
+[ ] icon-512.png
+
+CACHE
+prepmath-v13

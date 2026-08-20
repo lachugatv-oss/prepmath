@@ -1,0 +1,3291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
+
+<meta name="theme-color" content="#080a0a">
+
+<title>PREP//MATH</title>
+
+<style>
+
+:root {
+    --bg: #070909;
+    --panel: #0d1010;
+    --panel2: #111414;
+    --line: #272b2b;
+    --text: #f4f4f1;
+    --muted: #949996;
+
+    --yellow: #ffd31a;
+    --cyan: #31d7d9;
+    --orange: #ff982f;
+    --green: #8fd43e;
+    --purple: #b26cff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #111616 0,
+            #080a0a 42%,
+            #050606 100%
+        );
+
+    color: var(--text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+    width: 100%;
+    max-width: 540px;
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    padding:
+        calc(22px + env(safe-area-inset-top))
+        20px
+        calc(25px + env(safe-area-inset-bottom));
+}
+
+
+/* =========================
+   HOME
+========================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+}
+
+.icon-button {
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+    background: transparent;
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.brand {
+    padding: 30px 4px 26px;
+    text-align: center;
+}
+
+.logo {
+    margin: 0;
+
+    color: white;
+
+    font-size: clamp(37px, 10vw, 52px);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.slashes {
+    color: var(--yellow);
+    padding: 0 5px;
+}
+
+.tagline {
+    margin-top: 11px;
+
+    color: var(--yellow);
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.promise {
+    margin: 27px auto 0;
+
+    padding-top: 21px;
+
+    max-width: 360px;
+
+    border-top: 1px solid var(--line);
+
+    color: #ddddda;
+
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: .6px;
+}
+
+.promise strong {
+    color: var(--yellow);
+    font-size: 17px;
+}
+
+.tool-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-top: 7px;
+}
+
+.tool-card {
+    position: relative;
+
+    min-height: 195px;
+
+    padding: 23px 14px 19px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    overflow: hidden;
+}
+
+.tool-card:active {
+    transform: scale(.975);
+    filter: brightness(1.15);
+}
+
+.tool-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,0) 45%
+        );
+
+    pointer-events: none;
+}
+
+.convert {
+    color: #c8ffff;
+    border: 1px solid #188b8e;
+
+    background:
+        linear-gradient(
+            145deg,
+            #126b6d,
+            #0d3c3e
+        );
+}
+
+.scale {
+    color: #ffe0c0;
+    border: 1px solid #b85d16;
+
+    background:
+        linear-gradient(
+            145deg,
+            #a75011,
+            #522a0e
+        );
+}
+
+.portion {
+    color: #e2ffc7;
+    border: 1px solid #548e25;
+
+    background:
+        linear-gradient(
+            145deg,
+            #3e7521,
+            #213d16
+        );
+}
+
+.batch {
+    color: #ead9ff;
+    border: 1px solid #7241a3;
+
+    background:
+        linear-gradient(
+            145deg,
+            #573184,
+            #2c1944
+        );
+}
+
+.tool-icon {
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 8px;
+
+    font-size: 48px;
+}
+
+.tool-name {
+    color: white;
+
+    font-size: 21px;
+    font-weight: 900;
+
+    letter-spacing: .3px;
+}
+
+.tool-description {
+    margin-top: 8px;
+
+    color: rgba(255,255,255,.88);
+
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.bottom-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    margin-top: 27px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--line);
+}
+
+.bottom-button {
+    padding: 8px 2px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #e8e8e3;
+
+    cursor: pointer;
+}
+
+.bottom-icon {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--yellow);
+
+    font-size: 25px;
+}
+
+.bottom-label {
+    font-size: 13px;
+}
+
+.product-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    margin-top: 30px;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.product-point {
+    padding: 17px 12px;
+    min-height: 94px;
+}
+
+.product-point:nth-child(odd) {
+    border-right: 1px solid var(--line);
+}
+
+.product-point:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+}
+
+.product-title {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.product-copy {
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.fast .product-title {
+    color: var(--yellow);
+}
+
+.ready .product-title {
+    color: var(--cyan);
+}
+
+.offline .product-title {
+    color: var(--green);
+}
+
+.private .product-title {
+    color: var(--purple);
+}
+
+
+/* =========================
+   PAGES
+========================= */
+
+.page {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #080a0a,
+            #050606
+        );
+}
+
+.page.active {
+    display: block;
+}
+
+.page-inner {
+    width: 100%;
+    max-width: 540px;
+
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    padding:
+        calc(18px + env(safe-area-inset-top))
+        20px
+        calc(30px + env(safe-area-inset-bottom));
+}
+
+.page-header {
+    display: grid;
+
+    grid-template-columns:
+        48px 1fr 48px;
+
+    align-items: center;
+
+    min-height: 56px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.back-button {
+    width: 44px;
+    height: 44px;
+
+    border: 0;
+    background: transparent;
+
+    color: #eee;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.page-title {
+    text-align: center;
+
+    font-size: 18px;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.cyan-text {
+    color: var(--cyan);
+}
+
+.orange-text {
+    color: var(--orange);
+}
+
+.green-text {
+    color: var(--green);
+}
+
+.purple-text {
+    color: var(--purple);
+}
+
+.yellow-text {
+    color: var(--yellow);
+}
+
+
+/* =========================
+   COMMON TOOL STYLES
+========================= */
+
+.field-label {
+    margin-top: 23px;
+    margin-bottom: 8px;
+
+    color: #c8cbc9;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: .7px;
+}
+
+.tool-input,
+.tool-select {
+    width: 100%;
+
+    min-height: 58px;
+
+    padding: 12px 14px;
+
+    border: 1px solid #303535;
+    border-radius: 8px;
+
+    background: #111414;
+
+    color: white;
+}
+
+.tool-input {
+    font-size: 27px;
+}
+
+.tool-select {
+    font-size: 17px;
+}
+
+.divider {
+    margin-top: 27px;
+    border-top: 1px solid var(--line);
+}
+
+.placeholder-card,
+.info-box {
+    margin-top: 24px;
+
+    padding: 22px;
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    background: var(--panel);
+}
+
+.placeholder-card {
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+
+/* =========================
+   CONVERT
+========================= */
+
+.convert-tabs {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    margin-top: 12px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.convert-tab {
+    position: relative;
+
+    padding: 15px 4px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #c7c9c7;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.convert-tab.active {
+    color: var(--cyan);
+}
+
+.convert-tab.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 18%;
+    right: 18%;
+    bottom: -1px;
+
+    height: 2px;
+
+    background: var(--cyan);
+}
+
+.convert-row {
+    display: grid;
+
+    grid-template-columns:
+        1fr 90px;
+
+    gap: 8px;
+}
+
+.convert-input {
+    text-align: center;
+}
+
+.unit-name {
+    margin-top: 5px;
+    margin-left: 14px;
+
+    color: #9a9f9c;
+
+    font-size: 12px;
+}
+
+.swap-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 15px 0 5px;
+}
+
+.swap-button {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    border: 1px solid var(--cyan);
+
+    background: #0e1717;
+
+    color: var(--cyan);
+
+    font-size: 24px;
+
+    cursor: pointer;
+}
+
+.big-result {
+    padding: 24px 8px 17px;
+
+    text-align: center;
+
+    color: var(--cyan);
+
+    font-size: clamp(52px, 14vw, 72px);
+    font-weight: 900;
+
+    line-height: 1;
+}
+
+.result-unit {
+    margin-top: 7px;
+
+    text-align: center;
+
+    color: #9ba09d;
+
+    font-size: 13px;
+}
+
+.kitchen-card {
+    margin-top: 18px;
+
+    padding: 17px 16px 20px;
+
+    border: 1px solid #2e3333;
+    border-radius: 8px;
+
+    background: #0c0f0f;
+}
+
+.kitchen-label {
+    color: #d8dbd9;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: .6px;
+}
+
+.kitchen-value {
+    margin-top: 19px;
+
+    text-align: center;
+
+    color: var(--cyan);
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.reference-line {
+    margin-top: 23px;
+
+    text-align: center;
+
+    color: #8e9390;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   SCALE
+========================= */
+
+.scale-yield-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 46px 1fr;
+
+    gap: 8px;
+
+    align-items: end;
+
+    margin-top: 25px;
+}
+
+.yield-box .field-label {
+    margin-top: 0;
+}
+
+.scale-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 58px;
+
+    color: var(--orange);
+
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.scale-input {
+    text-align: center;
+}
+
+.scale-units {
+    margin-top: 6px;
+
+    color: #929795;
+
+    font-size: 12px;
+}
+
+.scale-units.right {
+    text-align: right;
+}
+
+.scale-factor-box {
+    padding: 27px 8px 23px;
+
+    text-align: center;
+}
+
+.scale-factor-label {
+    color: var(--orange);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.scale-factor {
+    margin-top: 8px;
+
+    color: var(--orange);
+
+    font-size: clamp(48px, 13vw, 67px);
+    font-weight: 900;
+
+    line-height: 1;
+}
+
+.scale-percent {
+    margin-top: 7px;
+
+    color: #dc861f;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.quick-title {
+    margin-top: 6px;
+
+    color: var(--orange);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: .9px;
+}
+
+.quick-row {
+    display: grid;
+
+    grid-template-columns:
+        1fr 88px;
+
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.math-symbol {
+    padding: 11px 0 3px;
+
+    text-align: center;
+
+    color: #ddd;
+
+    font-size: 26px;
+}
+
+.quick-result {
+    margin-top: 10px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 88px;
+
+    gap: 8px;
+}
+
+.quick-output {
+    border-color: #6b4017;
+
+    color: var(--orange);
+
+    font-weight: 700;
+}
+
+.scale-kitchen-format {
+    margin-top: 8px;
+
+    text-align: center;
+
+    color: var(--orange);
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.scale-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+
+    margin-top: 22px;
+}
+
+.scale-action-button {
+    min-height: 46px;
+
+    border: 1px solid #45341f;
+    border-radius: 8px;
+
+    background: #0c0f0f;
+
+    color: #d8d8d3;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.scale-action-button.orange {
+    color: var(--orange);
+    border-color: #784416;
+}
+
+
+/* =========================
+   INFO PAGES
+========================= */
+
+.page-body {
+    padding-top: 25px;
+}
+
+.page-body h2 {
+    margin: 0 0 10px;
+    font-size: 27px;
+}
+
+.page-body p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.tip-options {
+    display: grid;
+    gap: 10px;
+
+    margin-top: 22px;
+}
+
+.tip {
+    padding: 17px;
+
+    border: 1px solid #625315;
+    border-radius: 10px;
+
+    background: #171509;
+
+    color: var(--yellow);
+
+    font-weight: 900;
+}
+
+.small {
+    color: #707572;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 700px) {
+
+    body {
+        padding: 20px 0;
+    }
+
+    .app {
+        min-height: calc(100vh - 40px);
+
+        border: 1px solid #202525;
+        border-radius: 24px;
+
+        background: rgba(5,7,7,.75);
+
+        box-shadow:
+            0 30px 80px rgba(0,0,0,.55);
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<main class="app">
+
+<header class="topbar">
+
+<button
+    class="icon-button"
+    onclick="openPage('aboutPage')"
+>
+    ☰
+</button>
+
+<button
+    class="icon-button"
+    onclick="openPage('settingsPage')"
+>
+    ⚙
+</button>
+
+</header>
+
+
+<section class="brand">
+
+<h1 class="logo">
+    PREP<span class="slashes">//</span>MATH
+</h1>
+
+<div class="tagline">
+    KITCHEN CALCULATOR FOR COOKS
+</div>
+
+<div class="promise">
+    NO ADS. NO ACCOUNT.<br>
+    <strong>JUST KITCHEN MATH.</strong>
+</div>
+
+</section>
+
+
+<section class="tool-grid">
+
+<div
+    class="tool-card convert"
+    onclick="openTool('convert')"
+>
+    <div class="tool-icon">⚗</div>
+    <div class="tool-name">CONVERT</div>
+    <div class="tool-description">
+        Units &amp;<br>
+        Temperatures
+    </div>
+</div>
+
+
+<div
+    class="tool-card scale"
+    onclick="openTool('scale')"
+>
+    <div class="tool-icon">⚖</div>
+    <div class="tool-name">SCALE</div>
+    <div class="tool-description">
+        Recipe Scaling<br>
+        Made Simple
+    </div>
+</div>
+
+
+<div
+    class="tool-card portion"
+    onclick="openTool('portion')"
+>
+    <div class="tool-icon">◒</div>
+    <div class="tool-name">PORTION</div>
+    <div class="tool-description">
+        Portions, Yield<br>
+        &amp; Weight
+    </div>
+</div>
+
+
+<div
+    class="tool-card batch"
+    onclick="openTool('batch')"
+>
+    <div class="tool-icon">▱</div>
+    <div class="tool-name">BATCH</div>
+    <div class="tool-description">
+        Pans, Batches<br>
+        &amp; Volumes
+    </div>
+</div>
+
+</section>
+
+
+<section class="bottom-actions">
+
+<button
+    class="bottom-button"
+    onclick="openPage('aboutPage')"
+>
+    <span class="bottom-icon">ⓘ</span>
+    <span class="bottom-label">About</span>
+</button>
+
+
+<button
+    class="bottom-button"
+    onclick="openPage('tipPage')"
+>
+    <span class="bottom-icon">☕</span>
+    <span class="bottom-label">Tip Jar</span>
+</button>
+
+
+<button
+    class="bottom-button"
+    onclick="openPage('settingsPage')"
+>
+    <span class="bottom-icon">⚙</span>
+    <span class="bottom-label">Settings</span>
+</button>
+
+</section>
+
+
+<section class="product-strip">
+
+<div class="product-point fast">
+    <div class="product-title">
+        ⚡ FAST
+    </div>
+    <div class="product-copy">
+        Answers in seconds.
+    </div>
+</div>
+
+
+<div class="product-point ready">
+    <div class="product-title">
+        ✋ KITCHEN READY
+    </div>
+    <div class="product-copy">
+        Big controls. Glove friendly.
+    </div>
+</div>
+
+
+<div class="product-point offline">
+    <div class="product-title">
+        ◉ OFFLINE
+    </div>
+    <div class="product-copy">
+        Built to work without signal.
+    </div>
+</div>
+
+
+<div class="product-point private">
+    <div class="product-title">
+        ◇ PRIVATE
+    </div>
+    <div class="product-copy">
+        No account. Local by design.
+    </div>
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     CONVERT PAGE
+========================= -->
+
+<section
+    id="convertPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('convertPage')"
+>
+    ←
+</button>
+
+<div class="page-title cyan-text">
+    CONVERT
+</div>
+
+<div></div>
+
+</header>
+
+
+<div class="convert-tabs">
+
+<button
+    id="tabWeight"
+    class="convert-tab active"
+    onclick="setConvertType('weight')"
+>
+    WEIGHT
+</button>
+
+<button
+    id="tabVolume"
+    class="convert-tab"
+    onclick="setConvertType('volume')"
+>
+    VOLUME
+</button>
+
+<button
+    id="tabTemp"
+    class="convert-tab"
+    onclick="setConvertType('temperature')"
+>
+    TEMP
+</button>
+
+</div>
+
+
+<div class="field-label">
+    FROM
+</div>
+
+<div class="convert-row">
+
+<input
+    id="convertFromAmount"
+    class="tool-input convert-input"
+    type="number"
+    inputmode="decimal"
+    value="2.75"
+    oninput="runConversion()"
+>
+
+<select
+    id="convertFromUnit"
+    class="tool-select"
+    onchange="runConversion()"
+></select>
+
+</div>
+
+<div
+    id="convertFromName"
+    class="unit-name"
+></div>
+
+
+<div class="swap-wrap">
+
+<button
+    class="swap-button"
+    onclick="swapConversion()"
+>
+    ⇅
+</button>
+
+</div>
+
+
+<div class="field-label">
+    TO
+</div>
+
+<div class="convert-row">
+
+<input
+    id="convertToAmount"
+    class="tool-input convert-input"
+    type="text"
+    readonly
+>
+
+<select
+    id="convertToUnit"
+    class="tool-select"
+    onchange="runConversion()"
+></select>
+
+</div>
+
+<div
+    id="convertToName"
+    class="unit-name"
+></div>
+
+
+<div class="divider"></div>
+
+
+<div
+    id="convertBigResult"
+    class="big-result"
+>
+    —
+</div>
+
+<div
+    id="convertResultUnit"
+    class="result-unit"
+></div>
+
+
+<div class="kitchen-card">
+
+<div class="kitchen-label">
+    KITCHEN FORMAT
+</div>
+
+<div
+    id="kitchenFormat"
+    class="kitchen-value"
+>
+    —
+</div>
+
+</div>
+
+
+<div
+    id="conversionReference"
+    class="reference-line"
+></div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SCALE PAGE
+========================= -->
+
+<section
+    id="scalePage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('scalePage')"
+>
+    ←
+</button>
+
+<div class="page-title orange-text">
+    SCALE
+</div>
+
+<div></div>
+
+</header>
+
+
+<div class="scale-yield-grid">
+
+<div class="yield-box">
+
+<div class="field-label">
+    ORIGINAL YIELD
+</div>
+
+<input
+    id="scaleOriginalYield"
+    class="tool-input scale-input"
+    type="number"
+    inputmode="decimal"
+    value="80"
+    oninput="runScale()"
+>
+
+<div class="scale-units">
+    portions
+</div>
+
+</div>
+
+
+<div class="scale-arrow">
+    →
+</div>
+
+
+<div class="yield-box">
+
+<div class="field-label">
+    NEEDED YIELD
+</div>
+
+<input
+    id="scaleNeededYield"
+    class="tool-input scale-input"
+    type="number"
+    inputmode="decimal"
+    value="175"
+    oninput="runScale()"
+>
+
+<div class="scale-units right">
+    portions
+</div>
+
+</div>
+
+</div>
+
+
+<div class="divider"></div>
+
+
+<div class="scale-factor-box">
+
+<div class="scale-factor-label">
+    SCALE FACTOR
+</div>
+
+<div
+    id="scaleFactor"
+    class="scale-factor"
+>
+    × 2.1875
+</div>
+
+<div
+    id="scalePercent"
+    class="scale-percent"
+>
+    (218.75%)
+</div>
+
+</div>
+
+
+<div class="divider"></div>
+
+
+<div class="quick-title">
+    QUICK CALCULATOR
+</div>
+
+
+<div class="quick-row">
+
+<input
+    id="quickAmount"
+    class="tool-input"
+    type="number"
+    inputmode="decimal"
+    value="50"
+    oninput="runScale()"
+>
+
+<select
+    id="quickUnit"
+    class="tool-select"
+    onchange="runScale()"
+>
+
+<option value="lb">
+    lb
+</option>
+
+<option value="oz">
+    oz
+</option>
+
+<option value="kg">
+    kg
+</option>
+
+<option value="g">
+    g
+</option>
+
+<option value="gal">
+    gal
+</option>
+
+<option value="qt">
+    qt
+</option>
+
+<option value="pt">
+    pt
+</option>
+
+<option value="cup">
+    cup
+</option>
+
+<option value="floz">
+    fl oz
+</option>
+
+<option value="tbsp">
+    tbsp
+</option>
+
+<option value="tsp">
+    tsp
+</option>
+
+<option value="each">
+    each
+</option>
+
+</select>
+
+</div>
+
+
+<div class="math-symbol">
+    ×
+</div>
+
+
+<input
+    id="quickFactor"
+    class="tool-input scale-input"
+    type="text"
+    readonly
+>
+
+
+<div class="math-symbol">
+    =
+</div>
+
+
+<div class="quick-result">
+
+<input
+    id="quickResult"
+    class="tool-input quick-output"
+    type="text"
+    readonly
+>
+
+<select
+    id="quickResultUnit"
+    class="tool-select"
+    disabled
+>
+
+<option>
+</option>
+
+</select>
+
+</div>
+
+
+<div
+    id="scaleKitchenFormat"
+    class="scale-kitchen-format"
+>
+</div>
+
+
+<div class="scale-actions">
+
+<button
+    class="scale-action-button"
+    onclick="clearScale()"
+>
+    Clear
+</button>
+
+<button
+    class="scale-action-button orange"
+    onclick="copyScaleResult()"
+>
+    Copy
+</button>
+
+<button
+    class="scale-action-button orange"
+    onclick="focusQuickAmount()"
+>
+    + New
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PORTION
+========================= -->
+
+<section
+    id="portionPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('portionPage')"
+>
+    ←
+</button>
+
+<div class="page-title green-text">
+    PORTION
+</div>
+
+<div></div>
+
+</header>
+
+
+<div class="placeholder-card">
+    Portion is next.
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     BATCH
+========================= -->
+
+<section
+    id="batchPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('batchPage')"
+>
+    ←
+</button>
+
+<div class="page-title purple-text">
+    BATCH
+</div>
+
+<div></div>
+
+</header>
+
+
+<div class="placeholder-card">
+    Batch and hotel-pan reference follow Portion.
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section
+    id="aboutPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('aboutPage')"
+>
+    ←
+</button>
+
+<div class="page-title yellow-text">
+    ABOUT
+</div>
+
+<div></div>
+
+</header>
+
+
+<div class="page-body">
+
+<h2>
+    PREP<span class="yellow-text">//</span>MATH
+</h2>
+
+<p>
+    A fast kitchen calculator built for
+    working cooks, bakers and chefs.
+</p>
+
+
+<div class="info-box">
+
+<strong>
+    No ads. No account.
+</strong>
+
+<p>
+    The calculator stays between
+    you and the math.
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<strong>
+    Offline first.
+</strong>
+
+<p>
+    If the internet disappears during
+    service, PREP//MATH shouldn't notice.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TIP JAR
+========================= -->
+
+<section
+    id="tipPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('tipPage')"
+>
+    ←
+</button>
+
+<div class="page-title yellow-text">
+    ☕ TIP JAR
+</div>
+
+<div></div>
+
+</header>
+
+
+<div class="page-body">
+
+<h2>
+    PrepMath is free. Always.
+</h2>
+
+<p>
+    No ads. No account. No tracking.
+</p>
+
+<p>
+    If PREP//MATH saves you time in the
+    kitchen and you want to help keep it
+    going, you can leave a tip.
+</p>
+
+
+<div class="tip-options">
+
+<div class="tip">
+    $2 · COFFEE
+</div>
+
+<div class="tip">
+    $5 · SHIFT MEAL
+</div>
+
+<div class="tip">
+    $10 · BUY THE COOK LUNCH
+</div>
+
+</div>
+
+
+<p class="small">
+    Totally optional. Payment isn't wired
+    up in this development build.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SETTINGS
+========================= -->
+
+<section
+    id="settingsPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('settingsPage')"
+>
+    ←
+</button>
+
+<div class="page-title yellow-text">
+    SETTINGS
+</div>
+
+<div></div>
+
+</header>
+
+
+<div class="page-body">
+
+<div class="info-box">
+
+<strong>
+    PREP//MATH 0.9
+</strong>
+
+<p>
+    Convert and Scale are now wired.
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<strong>
+    Offline Mode
+</strong>
+
+<p>
+    PWA caching comes after the four
+    core calculators are complete.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =========================
+   PAGE NAV
+========================= */
+
+function openTool(tool) {
+
+    openPage(
+        tool + "Page"
+    );
+}
+
+
+function openPage(id) {
+
+    const page =
+        document.getElementById(id);
+
+
+    if (!page) {
+        return;
+    }
+
+
+    page.classList.add(
+        "active"
+    );
+
+
+    document.body.style.overflow =
+        "hidden";
+}
+
+
+function closePage(id) {
+
+    const page =
+        document.getElementById(id);
+
+
+    if (!page) {
+        return;
+    }
+
+
+    page.classList.remove(
+        "active"
+    );
+
+
+    document.body.style.overflow =
+        "";
+}
+
+
+/* =========================
+   UNITS
+========================= */
+
+const weightUnits = {
+
+    lb: {
+        label: "lb",
+        name: "pounds",
+        grams: 453.59237
+    },
+
+    oz: {
+        label: "oz",
+        name: "ounces",
+        grams: 28.349523125
+    },
+
+    kg: {
+        label: "kg",
+        name: "kilograms",
+        grams: 1000
+    },
+
+    g: {
+        label: "g",
+        name: "grams",
+        grams: 1
+    }
+
+};
+
+
+const volumeUnits = {
+
+    gal: {
+        label: "gal",
+        name: "gallons",
+        ml: 3785.411784
+    },
+
+    qt: {
+        label: "qt",
+        name: "quarts",
+        ml: 946.352946
+    },
+
+    pt: {
+        label: "pt",
+        name: "pints",
+        ml: 473.176473
+    },
+
+    cup: {
+        label: "cup",
+        name: "cups",
+        ml: 236.5882365
+    },
+
+    floz: {
+        label: "fl oz",
+        name: "fluid ounces",
+        ml: 29.5735295625
+    },
+
+    tbsp: {
+        label: "tbsp",
+        name: "tablespoons",
+        ml: 14.78676478125
+    },
+
+    tsp: {
+        label: "tsp",
+        name: "teaspoons",
+        ml: 4.92892159375
+    },
+
+    l: {
+        label: "L",
+        name: "liters",
+        ml: 1000
+    },
+
+    ml: {
+        label: "mL",
+        name: "milliliters",
+        ml: 1
+    }
+
+};
+
+
+const tempUnits = {
+
+    f: {
+        label: "°F",
+        name: "Fahrenheit"
+    },
+
+    c: {
+        label: "°C",
+        name: "Celsius"
+    }
+
+};
+
+
+/* =========================
+   CONVERT
+========================= */
+
+let convertType =
+    "weight";
+
+
+function setConvertType(type) {
+
+    convertType =
+        type;
+
+
+    document.querySelectorAll(
+        ".convert-tab"
+    ).forEach(tab => {
+
+        tab.classList.remove(
+            "active"
+        );
+    });
+
+
+    if (
+        type === "weight"
+    ) {
+
+        document.getElementById(
+            "tabWeight"
+        ).classList.add(
+            "active"
+        );
+    }
+
+
+    if (
+        type === "volume"
+    ) {
+
+        document.getElementById(
+            "tabVolume"
+        ).classList.add(
+            "active"
+        );
+    }
+
+
+    if (
+        type === "temperature"
+    ) {
+
+        document.getElementById(
+            "tabTemp"
+        ).classList.add(
+            "active"
+        );
+    }
+
+
+    loadConvertUnits();
+}
+
+
+function loadConvertUnits() {
+
+    const from =
+        document.getElementById(
+            "convertFromUnit"
+        );
+
+
+    const to =
+        document.getElementById(
+            "convertToUnit"
+        );
+
+
+    from.innerHTML = "";
+    to.innerHTML = "";
+
+
+    let units;
+
+
+    if (
+        convertType === "weight"
+    ) {
+
+        units =
+            weightUnits;
+
+    } else if (
+        convertType === "volume"
+    ) {
+
+        units =
+            volumeUnits;
+
+    } else {
+
+        units =
+            tempUnits;
+    }
+
+
+    Object.keys(units)
+        .forEach(key => {
+
+            from.add(
+                new Option(
+                    units[key].label,
+                    key
+                )
+            );
+
+
+            to.add(
+                new Option(
+                    units[key].label,
+                    key
+                )
+            );
+        });
+
+
+    if (
+        convertType === "weight"
+    ) {
+
+        from.value = "lb";
+        to.value = "oz";
+    }
+
+
+    if (
+        convertType === "volume"
+    ) {
+
+        from.value = "qt";
+        to.value = "cup";
+    }
+
+
+    if (
+        convertType === "temperature"
+    ) {
+
+        from.value = "f";
+        to.value = "c";
+    }
+
+
+    runConversion();
+}
+
+
+function runConversion() {
+
+    const amount =
+        Number(
+            document.getElementById(
+                "convertFromAmount"
+            ).value
+        );
+
+
+    const from =
+        document.getElementById(
+            "convertFromUnit"
+        ).value;
+
+
+    const to =
+        document.getElementById(
+            "convertToUnit"
+        ).value;
+
+
+    let result =
+        0;
+
+
+    if (
+        convertType === "weight"
+    ) {
+
+        const grams =
+            amount *
+            weightUnits[from].grams;
+
+
+        result =
+            grams /
+            weightUnits[to].grams;
+    }
+
+
+    if (
+        convertType === "volume"
+    ) {
+
+        const ml =
+            amount *
+            volumeUnits[from].ml;
+
+
+        result =
+            ml /
+            volumeUnits[to].ml;
+    }
+
+
+    if (
+        convertType === "temperature"
+    ) {
+
+        if (
+            from === to
+        ) {
+
+            result =
+                amount;
+
+        } else if (
+            from === "f" &&
+            to === "c"
+        ) {
+
+            result =
+                (amount - 32) *
+                5 / 9;
+
+        } else {
+
+            result =
+                amount *
+                9 / 5 +
+                32;
+        }
+    }
+
+
+    const units =
+        convertType === "weight"
+        ? weightUnits
+        : convertType === "volume"
+        ? volumeUnits
+        : tempUnits;
+
+
+    document.getElementById(
+        "convertFromName"
+    ).textContent =
+        units[from].name;
+
+
+    document.getElementById(
+        "convertToName"
+    ).textContent =
+        units[to].name;
+
+
+    document.getElementById(
+        "convertToAmount"
+    ).value =
+        formatNumber(result);
+
+
+    document.getElementById(
+        "convertBigResult"
+    ).textContent =
+        formatKitchenResult(
+            result
+        );
+
+
+    document.getElementById(
+        "convertResultUnit"
+    ).textContent =
+        units[to].name;
+
+
+    document.getElementById(
+        "kitchenFormat"
+    ).textContent =
+        getKitchenFormat(
+            result,
+            to
+        );
+
+
+    document.getElementById(
+        "conversionReference"
+    ).textContent =
+        getReferenceLine(
+            convertType,
+            from,
+            to
+        );
+}
+
+
+function swapConversion() {
+
+    const from =
+        document.getElementById(
+            "convertFromUnit"
+        );
+
+
+    const to =
+        document.getElementById(
+            "convertToUnit"
+        );
+
+
+    const temp =
+        from.value;
+
+
+    from.value =
+        to.value;
+
+
+    to.value =
+        temp;
+
+
+    const oldResult =
+        document.getElementById(
+            "convertToAmount"
+        ).value;
+
+
+    if (
+        oldResult !== ""
+    ) {
+
+        document.getElementById(
+            "convertFromAmount"
+        ).value =
+            oldResult;
+    }
+
+
+    runConversion();
+}
+
+
+/* =========================
+   SCALE
+========================= */
+
+let currentScaleFactor =
+    1;
+
+
+function runScale() {
+
+    const original =
+        Number(
+            document.getElementById(
+                "scaleOriginalYield"
+            ).value
+        );
+
+
+    const needed =
+        Number(
+            document.getElementById(
+                "scaleNeededYield"
+            ).value
+        );
+
+
+    if (
+        original <= 0 ||
+        needed <= 0
+    ) {
+
+        currentScaleFactor =
+            0;
+
+        document.getElementById(
+            "scaleFactor"
+        ).textContent =
+            "× —";
+
+
+        document.getElementById(
+            "scalePercent"
+        ).textContent =
+            "—";
+
+
+        document.getElementById(
+            "quickFactor"
+        ).value =
+            "";
+
+
+        document.getElementById(
+            "quickResult"
+        ).value =
+            "";
+
+
+        document.getElementById(
+            "scaleKitchenFormat"
+        ).textContent =
+            "";
+
+        return;
+    }
+
+
+    currentScaleFactor =
+        needed /
+        original;
+
+
+    document.getElementById(
+        "scaleFactor"
+    ).textContent =
+        "× " +
+        formatNumber(
+            currentScaleFactor
+        );
+
+
+    document.getElementById(
+        "scalePercent"
+    ).textContent =
+        "(" +
+        formatNumber(
+            currentScaleFactor *
+            100
+        ) +
+        "%)";
+
+
+    document.getElementById(
+        "quickFactor"
+    ).value =
+        formatNumber(
+            currentScaleFactor
+        );
+
+
+    runQuickScale();
+}
+
+
+function runQuickScale() {
+
+    const amount =
+        Number(
+            document.getElementById(
+                "quickAmount"
+            ).value
+        );
+
+
+    const unit =
+        document.getElementById(
+            "quickUnit"
+        ).value;
+
+
+    const result =
+        amount *
+        currentScaleFactor;
+
+
+    const resultUnitSelect =
+        document.getElementById(
+            "quickResultUnit"
+        );
+
+
+    resultUnitSelect.innerHTML =
+        "";
+
+
+    resultUnitSelect.add(
+        new Option(
+            unitLabel(unit),
+            unit
+        )
+    );
+
+
+    document.getElementById(
+        "quickResult"
+    ).value =
+        currentScaleFactor > 0
+        ? formatNumber(result)
+        : "";
+
+
+    document.getElementById(
+        "scaleKitchenFormat"
+    ).textContent =
+        currentScaleFactor > 0
+        ? scaleKitchenFormat(
+            result,
+            unit
+        )
+        : "";
+}
+
+
+document.addEventListener(
+    "change",
+    function(event) {
+
+        if (
+            event.target.id ===
+            "quickUnit"
+        ) {
+
+            runQuickScale();
+        }
+    }
+);
+
+
+function scaleKitchenFormat(
+    value,
+    unit
+) {
+
+    if (
+        unit === "lb"
+    ) {
+
+        const pounds =
+            Math.floor(value);
+
+
+        const ounces =
+            (
+                value -
+                pounds
+            ) *
+            16;
+
+
+        if (
+            pounds > 0 &&
+            ounces > 0.001
+        ) {
+
+            return (
+                pounds +
+                " lb " +
+                formatNumber(ounces) +
+                " oz"
+            );
+        }
+
+
+        if (
+            pounds > 0
+        ) {
+
+            return (
+                pounds +
+                " lb"
+            );
+        }
+    }
+
+
+    if (
+        unit === "oz"
+    ) {
+
+        if (
+            value >= 16
+        ) {
+
+            const pounds =
+                Math.floor(
+                    value / 16
+                );
+
+
+            const ounces =
+                value -
+                pounds * 16;
+
+
+            return (
+                pounds +
+                " lb " +
+                formatNumber(ounces) +
+                " oz"
+            );
+        }
+    }
+
+
+    if (
+        unit === "cup" ||
+        unit === "tbsp" ||
+        unit === "tsp"
+    ) {
+
+        return (
+            formatFraction(value) +
+            " " +
+            unitLabel(unit)
+        );
+    }
+
+
+    if (
+        unit === "gal"
+    ) {
+
+        const gallons =
+            Math.floor(value);
+
+
+        const quarts =
+            (
+                value -
+                gallons
+            ) *
+            4;
+
+
+        if (
+            gallons > 0 &&
+            quarts > 0.001
+        ) {
+
+            return (
+                gallons +
+                " gal " +
+                formatNumber(quarts) +
+                " qt"
+            );
+        }
+    }
+
+
+    if (
+        unit === "qt"
+    ) {
+
+        if (
+            value >= 1
+        ) {
+
+            const quarts =
+                Math.floor(value);
+
+
+            const cups =
+                (
+                    value -
+                    quarts
+                ) *
+                4;
+
+
+            if (
+                cups > 0.001
+            ) {
+
+                return (
+                    quarts +
+                    " qt " +
+                    formatFraction(cups) +
+                    " cups"
+                );
+            }
+        }
+    }
+
+
+    return (
+        formatNumber(value) +
+        " " +
+        unitLabel(unit)
+    );
+}
+
+
+function clearScale() {
+
+    document.getElementById(
+        "scaleOriginalYield"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "scaleNeededYield"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "quickAmount"
+    ).value =
+        "";
+
+
+    runScale();
+}
+
+
+function focusQuickAmount() {
+
+    const input =
+        document.getElementById(
+            "quickAmount"
+        );
+
+
+    input.value =
+        "";
+
+
+    input.focus();
+
+
+    runQuickScale();
+}
+
+
+function copyScaleResult() {
+
+    const result =
+        document.getElementById(
+            "quickResult"
+        ).value;
+
+
+    const unit =
+        document.getElementById(
+            "quickUnit"
+        ).value;
+
+
+    const kitchen =
+        document.getElementById(
+            "scaleKitchenFormat"
+        ).textContent;
+
+
+    if (
+        !result
+    ) {
+        return;
+    }
+
+
+    const text =
+        result +
+        " " +
+        unitLabel(unit) +
+        (
+            kitchen
+            ? " (" +
+              kitchen +
+              ")"
+            : ""
+        );
+
+
+    if (
+        navigator.clipboard
+    ) {
+
+        navigator.clipboard
+            .writeText(text);
+    }
+}
+
+
+/* =========================
+   DISPLAY HELPERS
+========================= */
+
+function getKitchenFormat(
+    result,
+    toUnit
+) {
+
+    if (
+        convertType === "weight"
+    ) {
+
+        let grams =
+            result *
+            weightUnits[toUnit].grams;
+
+
+        if (
+            grams >=
+            weightUnits.lb.grams
+        ) {
+
+            const pounds =
+                Math.floor(
+                    grams /
+                    weightUnits.lb.grams
+                );
+
+
+            const remaining =
+                grams -
+                pounds *
+                weightUnits.lb.grams;
+
+
+            const ounces =
+                remaining /
+                weightUnits.oz.grams;
+
+
+            return (
+                pounds +
+                " lb " +
+                formatNumber(ounces) +
+                " oz"
+            );
+        }
+
+
+        if (
+            grams >=
+            weightUnits.oz.grams
+        ) {
+
+            return (
+                formatNumber(
+                    grams /
+                    weightUnits.oz.grams
+                ) +
+                " oz"
+            );
+        }
+
+
+        return (
+            formatNumber(grams) +
+            " g"
+        );
+    }
+
+
+    if (
+        convertType === "volume"
+    ) {
+
+        let ml =
+            result *
+            volumeUnits[toUnit].ml;
+
+
+        if (
+            ml >=
+            volumeUnits.gal.ml
+        ) {
+
+            const gal =
+                Math.floor(
+                    ml /
+                    volumeUnits.gal.ml
+                );
+
+
+            ml -=
+                gal *
+                volumeUnits.gal.ml;
+
+
+            const qt =
+                ml /
+                volumeUnits.qt.ml;
+
+
+            return (
+                gal +
+                " gal " +
+                formatNumber(qt) +
+                " qt"
+            );
+        }
+
+
+        if (
+            ml >=
+            volumeUnits.qt.ml
+        ) {
+
+            const qt =
+                Math.floor(
+                    ml /
+                    volumeUnits.qt.ml
+                );
+
+
+            ml -=
+                qt *
+                volumeUnits.qt.ml;
+
+
+            const cups =
+                ml /
+                volumeUnits.cup.ml;
+
+
+            return (
+                qt +
+                " qt " +
+                formatFraction(cups) +
+                " cups"
+            );
+        }
+
+
+        if (
+            ml >=
+            volumeUnits.cup.ml
+        ) {
+
+            return (
+                formatFraction(
+                    ml /
+                    volumeUnits.cup.ml
+                ) +
+                " cups"
+            );
+        }
+
+
+        if (
+            ml >=
+            volumeUnits.tbsp.ml
+        ) {
+
+            return (
+                formatFraction(
+                    ml /
+                    volumeUnits.tbsp.ml
+                ) +
+                " tbsp"
+            );
+        }
+
+
+        return (
+            formatNumber(
+                ml /
+                volumeUnits.tsp.ml
+            ) +
+            " tsp"
+        );
+    }
+
+
+    return (
+        Math.round(result) +
+        (
+            toUnit === "f"
+            ? "°F"
+            : "°C"
+        )
+    );
+}
+
+
+function getReferenceLine(
+    type,
+    from,
+    to
+) {
+
+    if (
+        type === "weight"
+    ) {
+
+        if (
+            from === "lb" &&
+            to === "oz"
+        ) {
+            return "1 lb = 16 oz";
+        }
+
+
+        if (
+            from === "oz" &&
+            to === "lb"
+        ) {
+            return "16 oz = 1 lb";
+        }
+
+
+        if (
+            from === "kg" &&
+            to === "g"
+        ) {
+            return "1 kg = 1000 g";
+        }
+
+
+        if (
+            from === "g" &&
+            to === "kg"
+        ) {
+            return "1000 g = 1 kg";
+        }
+    }
+
+
+    if (
+        type === "volume"
+    ) {
+
+        if (
+            from === "qt" &&
+            to === "cup"
+        ) {
+            return "1 qt = 4 cups";
+        }
+
+
+        if (
+            from === "cup" &&
+            to === "floz"
+        ) {
+            return "1 cup = 8 fl oz";
+        }
+
+
+        if (
+            from === "tbsp" &&
+            to === "tsp"
+        ) {
+            return "1 tbsp = 3 tsp";
+        }
+
+
+        if (
+            from === "gal" &&
+            to === "qt"
+        ) {
+            return "1 gal = 4 qt";
+        }
+    }
+
+
+    if (
+        type === "temperature"
+    ) {
+
+        return "Kitchen temperature conversion";
+    }
+
+
+    return "";
+}
+
+
+function formatKitchenResult(
+    value
+) {
+
+    if (
+        convertType ===
+        "temperature"
+    ) {
+
+        return (
+            Math.round(
+                value * 10
+            ) /
+            10
+        ).toFixed(1);
+    }
+
+
+    return formatNumber(value);
+}
+
+
+function unitLabel(unit) {
+
+    const labels = {
+
+        lb: "lb",
+        oz: "oz",
+        kg: "kg",
+        g: "g",
+
+        gal: "gal",
+        qt: "qt",
+        pt: "pt",
+        cup: "cups",
+
+        floz: "fl oz",
+        tbsp: "tbsp",
+        tsp: "tsp",
+
+        each: "each"
+
+    };
+
+
+    return (
+        labels[unit] ||
+        unit
+    );
+}
+
+
+function formatNumber(value) {
+
+    if (
+        !Number.isFinite(value)
+    ) {
+
+        return "—";
+    }
+
+
+    if (
+        Math.abs(
+            value -
+            Math.round(value)
+        ) < 0.000001
+    ) {
+
+        return String(
+            Math.round(value)
+        );
+    }
+
+
+    if (
+        Math.abs(value) >=
+        100
+    ) {
+
+        return value
+            .toFixed(3)
+            .replace(/0+$/, "")
+            .replace(/\.$/, "");
+    }
+
+
+    return value
+        .toFixed(4)
+        .replace(/0+$/, "")
+        .replace(/\.$/, "");
+}
+
+
+function formatFraction(value) {
+
+    const whole =
+        Math.floor(value);
+
+
+    const decimal =
+        value -
+        whole;
+
+
+    const fractions = [
+
+        [0, ""],
+        [0.125, "1/8"],
+        [0.25, "1/4"],
+        [0.333333, "1/3"],
+        [0.375, "3/8"],
+        [0.5, "1/2"],
+        [0.625, "5/8"],
+        [0.666667, "2/3"],
+        [0.75, "3/4"],
+        [0.875, "7/8"],
+        [1, ""]
+
+    ];
+
+
+    let closest =
+        fractions[0];
+
+
+    let difference =
+        Math.abs(
+            decimal -
+            closest[0]
+        );
+
+
+    fractions.forEach(
+        fraction => {
+
+            const current =
+                Math.abs(
+                    decimal -
+                    fraction[0]
+                );
+
+
+            if (
+                current <
+                difference
+            ) {
+
+                closest =
+                    fraction;
+
+                difference =
+                    current;
+            }
+        }
+    );
+
+
+    if (
+        closest[0] === 1
+    ) {
+
+        return String(
+            whole + 1
+        );
+    }
+
+
+    if (
+        whole === 0 &&
+        closest[1]
+    ) {
+
+        return closest[1];
+    }
+
+
+    if (
+        closest[1] === ""
+    ) {
+
+        return String(
+            whole
+        );
+    }
+
+
+    return (
+        whole +
+        " " +
+        closest[1]
+    );
+}
+
+
+/* =========================
+   STARTUP
+========================= */
+
+loadConvertUnits();
+
+runScale();
+
+</script>
+
+</body>
+</html>

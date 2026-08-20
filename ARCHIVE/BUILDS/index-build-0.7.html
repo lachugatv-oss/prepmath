@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
+
+<meta name="theme-color" content="#080a0a">
+
+<title>PREP//MATH</title>
+
+<style>
+
+:root {
+    --bg: #070909;
+    --panel: #0d1010;
+    --panel2: #111414;
+    --line: #272b2b;
+    --text: #f4f4f1;
+    --muted: #949996;
+
+    --yellow: #ffd31a;
+    --cyan: #31d7d9;
+    --orange: #ff982f;
+    --green: #8fd43e;
+    --purple: #b26cff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #111616 0,
+            #080a0a 42%,
+            #050606 100%
+        );
+
+    color: var(--text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+    width: 100%;
+    max-width: 540px;
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    padding:
+        calc(22px + env(safe-area-inset-top))
+        20px
+        calc(25px + env(safe-area-inset-bottom));
+}
+
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 46px;
+}
+
+.icon-button {
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+    background: transparent;
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.menu-icon {
+    font-size: 28px;
+}
+
+.gear {
+    font-size: 26px;
+}
+
+
+/* BRAND */
+
+.brand {
+    padding: 30px 4px 26px;
+    text-align: center;
+}
+
+.logo {
+    margin: 0;
+
+    color: white;
+
+    font-size: clamp(37px, 10vw, 52px);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.slashes {
+    color: var(--yellow);
+    padding: 0 5px;
+}
+
+.tagline {
+    margin-top: 11px;
+
+    color: var(--yellow);
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.promise {
+    margin: 27px auto 0;
+
+    padding-top: 21px;
+
+    max-width: 360px;
+
+    border-top: 1px solid var(--line);
+
+    color: #ddddda;
+
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: .6px;
+}
+
+.promise strong {
+    color: var(--yellow);
+    font-size: 17px;
+}
+
+
+/* TOOL GRID */
+
+.tool-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-top: 7px;
+}
+
+.tool-card {
+    position: relative;
+
+    min-height: 195px;
+
+    padding: 23px 14px 19px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        transform .08s ease,
+        filter .08s ease;
+}
+
+.tool-card:active {
+    transform: scale(.975);
+    filter: brightness(1.15);
+}
+
+.tool-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,0) 45%
+        );
+
+    pointer-events: none;
+}
+
+.convert {
+    color: #c8ffff;
+
+    border: 1px solid #188b8e;
+
+    background:
+        linear-gradient(
+            145deg,
+            #126b6d,
+            #0d3c3e
+        );
+}
+
+.scale {
+    color: #ffe0c0;
+
+    border: 1px solid #b85d16;
+
+    background:
+        linear-gradient(
+            145deg,
+            #a75011,
+            #522a0e
+        );
+}
+
+.portion {
+    color: #e2ffc7;
+
+    border: 1px solid #548e25;
+
+    background:
+        linear-gradient(
+            145deg,
+            #3e7521,
+            #213d16
+        );
+}
+
+.batch {
+    color: #ead9ff;
+
+    border: 1px solid #7241a3;
+
+    background:
+        linear-gradient(
+            145deg,
+            #573184,
+            #2c1944
+        );
+}
+
+.tool-icon {
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 8px;
+
+    font-size: 48px;
+    font-weight: normal;
+}
+
+.tool-name {
+    color: white;
+
+    font-size: 21px;
+    font-weight: 900;
+
+    letter-spacing: .3px;
+}
+
+.tool-description {
+    margin-top: 8px;
+
+    color: rgba(255,255,255,.88);
+
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+
+/* BOTTOM ACTIONS */
+
+.bottom-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    margin-top: 27px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--line);
+}
+
+.bottom-button {
+    padding: 8px 2px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #e8e8e3;
+
+    cursor: pointer;
+}
+
+.bottom-icon {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--yellow);
+
+    font-size: 25px;
+}
+
+.bottom-label {
+    font-size: 13px;
+}
+
+
+/* PRODUCT STRIP */
+
+.product-strip {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 0;
+
+    margin-top: 30px;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.product-point {
+    padding: 17px 12px;
+
+    min-height: 94px;
+}
+
+.product-point:nth-child(odd) {
+    border-right: 1px solid var(--line);
+}
+
+.product-point:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+}
+
+.product-title {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.product-copy {
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.fast .product-title {
+    color: var(--yellow);
+}
+
+.ready .product-title {
+    color: var(--cyan);
+}
+
+.offline .product-title {
+    color: var(--green);
+}
+
+.private .product-title {
+    color: var(--purple);
+}
+
+
+/* OVERLAY PAGES */
+
+.page {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #080a0a,
+            #050606
+        );
+}
+
+.page.active {
+    display: block;
+}
+
+.page-inner {
+    width: 100%;
+    max-width: 540px;
+
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    padding:
+        calc(18px + env(safe-area-inset-top))
+        20px
+        calc(30px + env(safe-area-inset-bottom));
+}
+
+.page-header {
+    display: grid;
+
+    grid-template-columns:
+        48px 1fr 48px;
+
+    align-items: center;
+
+    min-height: 56px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.back-button {
+    width: 44px;
+    height: 44px;
+
+    border: 0;
+    background: transparent;
+
+    color: #eee;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.page-title {
+    text-align: center;
+
+    font-size: 18px;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.page-body {
+    padding-top: 25px;
+}
+
+.page-body h2 {
+    margin: 0 0 10px;
+
+    font-size: 27px;
+}
+
+.page-body p {
+    color: var(--muted);
+
+    line-height: 1.6;
+}
+
+
+/* COMING SCREEN */
+
+.coming-card {
+    margin-top: 24px;
+
+    padding: 24px;
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    background: var(--panel);
+}
+
+.coming-label {
+    font-size: 11px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+.coming-big {
+    margin-top: 8px;
+
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.coming-note {
+    margin-top: 13px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.cyan-text {
+    color: var(--cyan);
+}
+
+.orange-text {
+    color: var(--orange);
+}
+
+.green-text {
+    color: var(--green);
+}
+
+.purple-text {
+    color: var(--purple);
+}
+
+.yellow-text {
+    color: var(--yellow);
+}
+
+
+/* INFO */
+
+.info-box {
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.info-box h3 {
+    margin: 0 0 8px;
+
+    font-size: 18px;
+}
+
+.info-box p {
+    margin: 0;
+
+    font-size: 14px;
+}
+
+.tip-options {
+    display: grid;
+    gap: 10px;
+
+    margin-top: 22px;
+}
+
+.tip {
+    padding: 17px;
+
+    border: 1px solid #625315;
+    border-radius: 10px;
+
+    background: #171509;
+
+    color: var(--yellow);
+
+    font-weight: 900;
+
+    text-align: left;
+}
+
+.small {
+    color: #707572;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* DESKTOP */
+
+@media (min-width: 700px) {
+
+    body {
+        padding: 20px 0;
+    }
+
+    .app {
+        min-height: calc(100vh - 40px);
+
+        border: 1px solid #202525;
+        border-radius: 24px;
+
+        background: rgba(5,7,7,.75);
+
+        box-shadow:
+            0 30px 80px rgba(0,0,0,.55);
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<main class="app">
+
+<header class="topbar">
+
+<button
+    class="icon-button menu-icon"
+    onclick="openPage('aboutPage')"
+    aria-label="Menu"
+>
+    ☰
+</button>
+
+<button
+    class="icon-button gear"
+    onclick="openPage('settingsPage')"
+    aria-label="Settings"
+>
+    ⚙
+</button>
+
+</header>
+
+
+<section class="brand">
+
+<h1 class="logo">
+    PREP<span class="slashes">//</span>MATH
+</h1>
+
+<div class="tagline">
+    KITCHEN CALCULATOR FOR COOKS
+</div>
+
+<div class="promise">
+    NO ADS. NO ACCOUNT.<br>
+    <strong>JUST KITCHEN MATH.</strong>
+</div>
+
+</section>
+
+
+<section class="tool-grid">
+
+<div
+    class="tool-card convert"
+    onclick="openTool('convert')"
+>
+
+<div class="tool-icon">
+    ⚗
+</div>
+
+<div class="tool-name">
+    CONVERT
+</div>
+
+<div class="tool-description">
+    Units &amp;<br>
+    Temperatures
+</div>
+
+</div>
+
+
+<div
+    class="tool-card scale"
+    onclick="openTool('scale')"
+>
+
+<div class="tool-icon">
+    ⚖
+</div>
+
+<div class="tool-name">
+    SCALE
+</div>
+
+<div class="tool-description">
+    Recipe Scaling<br>
+    Made Simple
+</div>
+
+</div>
+
+
+<div
+    class="tool-card portion"
+    onclick="openTool('portion')"
+>
+
+<div class="tool-icon">
+    ◒
+</div>
+
+<div class="tool-name">
+    PORTION
+</div>
+
+<div class="tool-description">
+    Portions, Yield<br>
+    &amp; Weight
+</div>
+
+</div>
+
+
+<div
+    class="tool-card batch"
+    onclick="openTool('batch')"
+>
+
+<div class="tool-icon">
+    ▱
+</div>
+
+<div class="tool-name">
+    BATCH
+</div>
+
+<div class="tool-description">
+    Pans, Batches<br>
+    &amp; Volumes
+</div>
+
+</div>
+
+</section>
+
+
+<section class="bottom-actions">
+
+<button
+    class="bottom-button"
+    onclick="openPage('aboutPage')"
+>
+
+<span class="bottom-icon">
+    ⓘ
+</span>
+
+<span class="bottom-label">
+    About
+</span>
+
+</button>
+
+
+<button
+    class="bottom-button"
+    onclick="openPage('tipPage')"
+>
+
+<span class="bottom-icon">
+    ☕
+</span>
+
+<span class="bottom-label">
+    Tip Jar
+</span>
+
+</button>
+
+
+<button
+    class="bottom-button"
+    onclick="openPage('settingsPage')"
+>
+
+<span class="bottom-icon">
+    ⚙
+</span>
+
+<span class="bottom-label">
+    Settings
+</span>
+
+</button>
+
+</section>
+
+
+<section class="product-strip">
+
+<div class="product-point fast">
+
+<div class="product-title">
+    ⚡ FAST
+</div>
+
+<div class="product-copy">
+    Answers in seconds.
+</div>
+
+</div>
+
+
+<div class="product-point ready">
+
+<div class="product-title">
+    ✋ KITCHEN READY
+</div>
+
+<div class="product-copy">
+    Big controls. Glove friendly.
+</div>
+
+</div>
+
+
+<div class="product-point offline">
+
+<div class="product-title">
+    ◉ OFFLINE
+</div>
+
+<div class="product-copy">
+    Built to work without signal.
+</div>
+
+</div>
+
+
+<div class="product-point private">
+
+<div class="product-title">
+    ◇ PRIVATE
+</div>
+
+<div class="product-copy">
+    No account. Local by design.
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- CONVERT -->
+
+<section
+    id="convertPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('convertPage')"
+>
+    ←
+</button>
+
+<div class="page-title cyan-text">
+    CONVERT
+</div>
+
+<div></div>
+
+</header>
+
+<div class="page-body">
+
+<div class="coming-card">
+
+<div class="coming-label cyan-text">
+    BUILD 0.7
+</div>
+
+<div class="coming-big">
+    Convert UI shell ready.
+</div>
+
+<div class="coming-note">
+    Weight, Volume and Temperature will be
+    wired into this screen next using the
+    conversion engine we already built.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SCALE -->
+
+<section
+    id="scalePage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('scalePage')"
+>
+    ←
+</button>
+
+<div class="page-title orange-text">
+    SCALE
+</div>
+
+<div></div>
+
+</header>
+
+<div class="page-body">
+
+<div class="coming-card">
+
+<div class="coming-label orange-text">
+    BUILD 0.7
+</div>
+
+<div class="coming-big">
+    Scale UI shell ready.
+</div>
+
+<div class="coming-note">
+    Original yield, needed yield,
+    scale factor and the quick calculator
+    will live here.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PORTION -->
+
+<section
+    id="portionPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('portionPage')"
+>
+    ←
+</button>
+
+<div class="page-title green-text">
+    PORTION
+</div>
+
+<div></div>
+
+</header>
+
+<div class="page-body">
+
+<div class="coming-card">
+
+<div class="coming-label green-text">
+    BUILD 0.7
+</div>
+
+<div class="coming-big">
+    Portion UI shell ready.
+</div>
+
+<div class="coming-note">
+    Need Total and Have Total calculations
+    will be wired into this screen next.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- BATCH -->
+
+<section
+    id="batchPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('batchPage')"
+>
+    ←
+</button>
+
+<div class="page-title purple-text">
+    BATCH
+</div>
+
+<div></div>
+
+</header>
+
+<div class="page-body">
+
+<div class="coming-card">
+
+<div class="coming-label purple-text">
+    BUILD 0.7
+</div>
+
+<div class="coming-big">
+    Batch UI shell ready.
+</div>
+
+<div class="coming-note">
+    Weight, portions, pan calculations and
+    the hotel-pan reference will live here.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section
+    id="aboutPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('aboutPage')"
+>
+    ←
+</button>
+
+<div class="page-title yellow-text">
+    ABOUT
+</div>
+
+<div></div>
+
+</header>
+
+<div class="page-body">
+
+<h2>
+    PREP<span class="yellow-text">//</span>MATH
+</h2>
+
+<p>
+    A fast kitchen calculator built for
+    working cooks, bakers and chefs.
+</p>
+
+<div class="info-box">
+
+<h3>
+    No nonsense.
+</h3>
+
+<p>
+    No ads. No account. No subscription
+    prompts between you and the calculator.
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>
+    Offline first.
+</h3>
+
+<p>
+    The goal is simple: if the internet
+    disappears during service, PREP//MATH
+    shouldn't notice.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TIP JAR -->
+
+<section
+    id="tipPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('tipPage')"
+>
+    ←
+</button>
+
+<div class="page-title yellow-text">
+    ☕ TIP JAR
+</div>
+
+<div></div>
+
+</header>
+
+<div class="page-body">
+
+<h2>
+    PrepMath is free. Always.
+</h2>
+
+<p>
+    No ads. No account. No tracking.
+</p>
+
+<p>
+    If PREP//MATH saves you time in the
+    kitchen and you want to help keep it
+    going, you can leave a tip.
+</p>
+
+
+<div class="tip-options">
+
+<div class="tip">
+    $2 · COFFEE
+</div>
+
+<div class="tip">
+    $5 · SHIFT MEAL
+</div>
+
+<div class="tip">
+    $10 · BUY THE COOK LUNCH
+</div>
+
+</div>
+
+
+<p class="small">
+    Totally optional. Payment isn't wired
+    up in this development build.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section
+    id="settingsPage"
+    class="page"
+>
+
+<div class="page-inner">
+
+<header class="page-header">
+
+<button
+    class="back-button"
+    onclick="closePage('settingsPage')"
+>
+    ←
+</button>
+
+<div class="page-title yellow-text">
+    SETTINGS
+</div>
+
+<div></div>
+
+</header>
+
+<div class="page-body">
+
+<div class="info-box">
+
+<h3>
+    PREP//MATH 0.7
+</h3>
+
+<p>
+    First mockup-faithful interface build.
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>
+    Offline Mode
+</h3>
+
+<p>
+    PWA caching is coming in the next
+    infrastructure phase.
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>
+    Privacy
+</h3>
+
+<p>
+    Calculator data is intended to stay
+    locally on your device.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+function openTool(tool) {
+
+    openPage(
+        tool + "Page"
+    );
+}
+
+
+function openPage(id) {
+
+    const page =
+        document.getElementById(id);
+
+    if (!page) {
+        return;
+    }
+
+    page.classList.add(
+        "active"
+    );
+
+    document.body.style.overflow =
+        "hidden";
+}
+
+
+function closePage(id) {
+
+    const page =
+        document.getElementById(id);
+
+    if (!page) {
+        return;
+    }
+
+    page.classList.remove(
+        "active"
+    );
+
+    document.body.style.overflow =
+        "";
+}
+
+
+/*
+Android / browser back-button support
+will be expanded when this becomes a PWA.
+*/
+
+</script>
+
+</body>
+</html>

@@ -2,4193 +2,1436 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
->
-
-<meta name="theme-color" content="#080a0a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent"
->
-
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>PREP//MATH</title>
-
 <link rel="manifest" href="./manifest.json">
-
-<link
-    rel="icon"
-    type="image/png"
-    sizes="192x192"
-    href="./icon-192.png"
->
-
-<link
-    rel="apple-touch-icon"
-    href="./icon-192.png"
->
-
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
+:root{--bg:#000;--panel:#050505;--text:#f4f4f4;--muted:#9b9b9b;--line:#272727;--yellow:#ffd400;--cyan:#20dbe8;--orange:#ff8a00;--green:#86e600;--purple:#b95cff}*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:"DejaVu Sans Mono","Liberation Mono","Courier New",monospace;overflow:hidden}button,input,select{font:inherit}button{-webkit-tap-highlight-color:transparent}button,.tool-card{touch-action:manipulation}.app-shell{width:100%;max-width:560px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));overflow:hidden}.home-top{display:flex;align-items:center;justify-content:space-between;min-height:42px}.text-button{border:0;background:transparent;color:var(--cyan);padding:8px 2px;font-size:13px;font-weight:700;letter-spacing:.4px;cursor:pointer}.brand{text-align:center;padding:4px 0 8px}.logo{margin:0;font-size:clamp(29px,8vw,43px);font-weight:900;letter-spacing:1px;line-height:1}.logo .slash{color:var(--yellow)}.tagline{margin-top:8px;color:var(--yellow);font-size:clamp(10px,2.6vw,13px);font-weight:700;letter-spacing:1.2px}.promise{margin:8px 0 10px;padding:8px 0;border-top:1px dashed #343434;border-bottom:1px dashed #343434;text-align:center;color:#cfcfcf;font-size:11px;line-height:1.45}.promise strong{color:var(--yellow)}.tool-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}.tool-card{position:relative;border:1px solid currentColor;background:#020202;color:white;min-height:0;padding:10px;text-align:left;cursor:pointer;overflow:hidden}.tool-card::before,.tool-card::after{position:absolute;font-weight:900;line-height:1;background:#000;padding:0 2px}.tool-card::before{content:"+";left:-1px;top:-3px}.tool-card::after{content:"+";right:-1px;bottom:-3px}.tool-card:active{background:#0a0a0a}.tool-card.cyan{color:var(--cyan)}.tool-card.orange{color:var(--orange)}.tool-card.green{color:var(--green)}.tool-card.purple{color:var(--purple)}.tool-index{font-size:11px;font-weight:700;color:currentColor}.tool-icon{width:50px;height:50px;margin:8px auto 4px;display:grid;place-items:center;color:currentColor}.tool-icon svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.tool-name{color:#fff;text-align:center;font-size:clamp(17px,5vw,23px);font-weight:900;letter-spacing:.7px;line-height:1.05}.tool-name::before{content:"> ";color:currentColor}.tool-desc{margin-top:6px;text-align:center;color:currentColor;font-size:10px;line-height:1.35}.home-bottom{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;border-top:1px dashed #343434}.utility-button{min-height:42px;border:0;border-right:1px dotted #3b3b3b;background:transparent;color:#dedede;font-size:11px;font-weight:700;cursor:pointer}.utility-button:last-child{border-right:0}.utility-button span{color:var(--cyan)}.utility-button.support span{color:var(--yellow)}.home-version{padding-top:4px;text-align:center;color:#555;font-size:9px}.page{display:none;position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto}.page.active{display:block}.page-inner{width:100%;max-width:560px;min-height:100dvh;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}.page-header{display:grid;grid-template-columns:74px 1fr 74px;align-items:center;min-height:48px;border-bottom:1px dashed #343434}.back-button{border:0;background:transparent;color:#ccc;text-align:left;padding:8px 0;cursor:pointer}.page-title{text-align:center;font-weight:900;letter-spacing:.7px}.page-code{text-align:right;color:#666;font-size:10px}.cyan-text{color:var(--cyan)}.orange-text{color:var(--orange)}.green-text{color:var(--green)}.purple-text{color:var(--purple)}.yellow-text{color:var(--yellow)}.tabs{display:grid;margin-top:8px;border-bottom:1px solid #232323}.tabs.three{grid-template-columns:repeat(3,1fr)}.tabs.two{grid-template-columns:repeat(2,1fr)}.tab{border:0;background:transparent;color:#777;padding:11px 4px;font-size:11px;font-weight:700;cursor:pointer}.tab.active{color:currentColor;border-bottom:1px solid currentColor}.field-label{margin-top:15px;margin-bottom:5px;color:#999;font-size:10px;font-weight:700;letter-spacing:.5px}.field-label::before{content:"> ";color:currentColor}.input,.select{width:100%;min-height:52px;border:1px solid #333;border-radius:0;background:#050505;color:white;padding:10px 12px}.input{font-size:24px}.select{font-size:15px}.row-two{display:grid;grid-template-columns:1fr 92px;gap:7px}.divider{margin-top:18px;border-top:1px dashed #333}.result-box{margin-top:16px;border:1px solid #333;background:#020202;padding:14px}.result-label{color:#777;font-size:10px;font-weight:700}.result-main{margin-top:6px;font-size:clamp(35px,10vw,54px);font-weight:900;line-height:1}.result-sub{margin-top:7px;font-size:18px;font-weight:700}.result-note{margin-top:6px;color:#777;font-size:11px;line-height:1.4}.summary{margin-top:14px;border-top:1px dashed #333}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dotted #2b2b2b;font-size:11px}.summary-key{color:#777}.summary-value{text-align:right;font-weight:700}.mode{display:none}.mode.active{display:block}.convert-page{color:var(--cyan)}.convert-page .tabs{color:var(--cyan)}.swap{display:block;margin:12px auto 0;width:46px;height:38px;border:1px solid var(--cyan);background:#000;color:var(--cyan);cursor:pointer}.scale-page{color:var(--orange)}.yield-grid{display:grid;grid-template-columns:1fr 34px 1fr;align-items:end;gap:7px}.arrow{display:grid;place-items:center;height:52px;color:var(--orange)}.factor-display{text-align:center;padding:18px 0 8px}.factor-main{font-size:clamp(38px,11vw,58px);font-weight:900}.portion-page{color:var(--green)}.portion-page .tabs{color:var(--green)}.batch-page{color:var(--purple)}.batch-page .tabs{color:var(--purple)}.pan-reference{margin-top:18px;border-top:1px dashed #333;padding-top:12px}.pan-title{color:var(--purple);font-size:10px;font-weight:700}.pan-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.pan-item{border:1px solid #2a2a2a;padding:8px;background:#020202}.pan-item strong{display:block;color:#ddd;font-size:11px}.pan-item span{display:block;color:#777;margin-top:4px;font-size:9px;line-height:1.3}.info-body{padding-top:14px}.info-block{border:1px solid #2b2b2b;background:#020202;padding:14px;margin-top:10px}.info-block h2,.info-block h3{margin:0 0 8px}.info-block p{margin:0;color:#aaa;font-size:12px;line-height:1.55}.support-action{width:100%;margin-top:8px;border:1px solid var(--yellow);background:#000;color:var(--yellow);padding:13px;text-align:left;font-weight:700}@media(max-height:700px){.brand{padding-top:0}.tagline{margin-top:5px}.promise{margin:5px 0 7px;padding:5px 0}.tool-icon{margin-top:4px;width:40px;height:40px}.tool-icon svg{width:36px;height:36px}.tool-desc{margin-top:4px;font-size:9px}.utility-button{min-height:34px}}
 
-:root {
-    --bg: #070909;
-    --panel: #0d1010;
-    --line: #272b2b;
-    --text: #f4f4f1;
-    --muted: #949996;
-
-    --yellow: #ffd31a;
-    --cyan: #31d7d9;
-    --orange: #ff982f;
-    --green: #8fd43e;
-    --purple: #b26cff;
+/* Reference-match pass: intentionally stark, square, terminal-like. */
+.logo, .tagline, .tool-index, .tool-name, .tool-desc, .utility-button, .promise {
+    text-shadow: 0 0 0 currentColor;
+}
+.tool-card {
+    border-radius: 0;
+    box-shadow: none;
+}
+.utility-button {
+    line-height: 1.65;
+}
+.utility-button span {
+    font-size: 13px;
 }
 
-* {
-    box-sizing: border-box;
+
+/* === APPROVED MOCKUP MATCH === */
+.app-shell{
+  max-width:560px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px calc(6px + env(safe-area-inset-bottom));
+}
+.home-top{min-height:44px}
+.brand{padding:4px 0 9px}
+.logo{
+  font-family:"Courier New","Liberation Mono",monospace;
+  font-size:clamp(36px,10vw,54px);
+  font-weight:900;
+  letter-spacing:2px;
+}
+.tagline{font-size:clamp(11px,3vw,15px);letter-spacing:1.7px}
+.promise{
+  margin:8px 0 10px;
+  padding:9px 0;
+  border-top:1px dashed #777;
+  border-bottom:1px dashed #777;
+  font-size:12px;
+}
+.tool-grid{gap:8px}
+.tool-card{
+  padding:9px 11px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.tool-index{
+  position:absolute;
+  top:14px;
+  left:18px;
+  font-size:13px;
+}
+.tool-card::before{left:-1px;top:-3px}
+.tool-card::after{right:-1px;bottom:-3px}
+.tool-icon{width:70px;height:70px;margin:3px auto 13px}
+.tool-icon svg{width:66px;height:66px;stroke-width:2.4}
+.tool-name{
+  width:100%;
+  font-size:clamp(19px,5.7vw,27px);
+  line-height:1;
+  letter-spacing:1px;
+}
+.tool-desc{
+  margin-top:9px;
+  font-size:11px;
+  line-height:1.5;
+  min-height:34px;
+}
+.home-bottom{
+  margin-top:8px;
+  padding-top:6px;
+  border-top:1px dashed #777;
+  border-bottom:1px dashed #777;
+}
+.utility-button{
+  min-height:78px;
+  font-size:12px;
+  line-height:1.35;
+}
+.utility-button span{
+  display:block;
+  font-size:14px;
+  margin-bottom:5px;
+}
+.utility-icon{
+  display:block;
+  width:29px;
+  height:29px;
+  margin:2px auto 4px;
+}
+.utility-icon svg{
+  width:29px;
+  height:29px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+@media(max-height:760px){
+  .logo{font-size:clamp(31px,8.8vw,46px)}
+  .tagline{font-size:10px}
+  .promise{margin:5px 0 7px;padding:6px 0;font-size:10px}
+  .tool-icon{width:48px;height:48px;margin:1px auto 6px}
+  .tool-icon svg{width:45px;height:45px}
+  .tool-desc{margin-top:5px;font-size:9px;min-height:26px}
+  .utility-button{min-height:52px;font-size:10px}
+  .utility-icon,.utility-icon svg{width:21px;height:21px}
 }
 
-html {
-    background: var(--bg);
+
+/* =========================================================
+   PREP//MATH 0.22 — EXACT MOCKUP, NO DISTORTION
+   - fake generated phone status bar removed
+   - artwork aspect ratio preserved
+   - portrait artwork centered on desktop instead of stretched
+   - touch hotspots scale with the artwork
+   ========================================================= */
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-
-    background:
-        radial-gradient(
-            circle at top,
-            #111616 0,
-            #080a0a 42%,
-            #050606 100%
-        );
-
-    color: var(--text);
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-}
-
-button,
-input,
-select {
-    font: inherit;
-}
-
-button {
-    -webkit-tap-highlight-color: transparent;
-}
-
-.app {
-    width: 100%;
-    max-width: 540px;
-    min-height: 100vh;
-
-    margin: 0 auto;
-
-    padding:
-        calc(22px + env(safe-area-inset-top))
-        20px
-        calc(25px + env(safe-area-inset-bottom));
-}
-
-
-/* HOME */
-
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    min-height: 46px;
-}
-
-.icon-button {
-    width: 46px;
-    height: 46px;
-
-    padding: 0;
-    margin: 0;
-
-    border: 0;
-    background: transparent;
-
-    color: white;
-
-    font-size: 28px;
-
-    cursor: pointer;
-}
-
-.brand {
-    padding: 30px 4px 26px;
-    text-align: center;
-}
-
-.logo {
-    margin: 0;
-
-    color: white;
-
-    font-size: clamp(37px, 10vw, 52px);
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.slashes {
-    color: var(--yellow);
-    padding: 0 5px;
-}
-
-.tagline {
-    margin-top: 11px;
-
-    color: var(--yellow);
-
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.promise {
-    margin: 27px auto 0;
-
-    padding-top: 21px;
-
-    max-width: 360px;
-
-    border-top: 1px solid var(--line);
-
-    color: #ddddda;
-
-    font-size: 14px;
-    line-height: 1.6;
-    letter-spacing: .6px;
-}
-
-.promise strong {
-    color: var(--yellow);
-    font-size: 17px;
-}
-
-.tool-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 15px;
-
-    margin-top: 7px;
-}
-
-.tool-card {
-    position: relative;
-
-    min-height: 195px;
-
-    padding: 23px 14px 19px;
-
-    border-radius: 14px;
-
-    text-align: center;
-
-    cursor: pointer;
-
     overflow: hidden;
 }
 
-.tool-card:active {
-    transform: scale(.975);
-    filter: brightness(1.15);
+.exact-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+    padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
 }
 
-.tool-card::before {
-    content: "";
+.exact-home {
+    position: relative;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 1024 / 1464;
+    overflow: hidden;
+    background: #000;
+}
 
+.exact-home-image {
     position: absolute;
     inset: 0;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.12),
-            rgba(255,255,255,0) 45%
-        );
-
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
     pointer-events: none;
 }
 
-.convert {
-    color: #c8ffff;
-    border: 1px solid #188b8e;
-
-    background:
-        linear-gradient(
-            145deg,
-            #126b6d,
-            #0d3c3e
-        );
-}
-
-.scale {
-    color: #ffe0c0;
-    border: 1px solid #b85d16;
-
-    background:
-        linear-gradient(
-            145deg,
-            #a75011,
-            #522a0e
-        );
-}
-
-.portion {
-    color: #e2ffc7;
-    border: 1px solid #548e25;
-
-    background:
-        linear-gradient(
-            145deg,
-            #3e7521,
-            #213d16
-        );
-}
-
-.batch {
-    color: #ead9ff;
-    border: 1px solid #7241a3;
-
-    background:
-        linear-gradient(
-            145deg,
-            #573184,
-            #2c1944
-        );
-}
-
-.tool-icon {
-    height: 65px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-bottom: 8px;
-
-    font-size: 48px;
-}
-
-.tool-name {
-    color: white;
-
-    font-size: 21px;
-    font-weight: 900;
-}
-
-.tool-description {
-    margin-top: 8px;
-
-    color: rgba(255,255,255,.88);
-
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-.bottom-actions {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-
-    margin-top: 27px;
-
-    padding-top: 18px;
-
-    border-top: 1px solid var(--line);
-}
-
-.bottom-button {
-    padding: 8px 2px;
-
+.home-hotspot {
+    position: absolute;
+    z-index: 5;
     border: 0;
+    margin: 0;
+    padding: 0;
     background: transparent;
-
-    color: #e8e8e3;
-
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.bottom-icon {
-    display: block;
-
-    margin-bottom: 7px;
-
-    color: var(--yellow);
-
-    font-size: 25px;
+.home-hotspot:focus {
+    outline: none;
 }
 
-.bottom-label {
-    font-size: 13px;
-}
+/*
+ Coordinates mapped to the CLEANED mockup.
+ The top 72px status bar was removed, so vertical positions
+ are recalculated from the remaining artwork.
+*/
+.hs-menu            { left: 0%;    top: 0%;    width: 25%; height: 8.5%; }
+.hs-settings-top    { left: 75%;   top: 0%;    width: 25%; height: 8.5%; }
 
-.product-strip {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+.hs-convert         { left: 5.0%;  top: 30.5%; width: 43.5%; height: 26.3%; }
+.hs-scale           { left: 51.0%; top: 30.5%; width: 43.5%; height: 26.3%; }
+.hs-portion         { left: 5.0%;  top: 57.8%; width: 43.5%; height: 26.3%; }
+.hs-batch           { left: 51.0%; top: 57.8%; width: 43.5%; height: 26.3%; }
 
-    margin-top: 30px;
-
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.product-point {
-    padding: 17px 12px;
-    min-height: 94px;
-}
-
-.product-point:nth-child(odd) {
-    border-right: 1px solid var(--line);
-}
-
-.product-point:nth-child(-n+2) {
-    border-bottom: 1px solid var(--line);
-}
-
-.product-title {
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.product-copy {
-    margin-top: 5px;
-
-    color: var(--muted);
-
-    font-size: 12px;
-    line-height: 1.4;
-}
-
-.fast .product-title { color: var(--yellow); }
-.ready .product-title { color: var(--cyan); }
-.offline .product-title { color: var(--green); }
-.private .product-title { color: var(--purple); }
-
-
-/* PAGE SHELL */
+.hs-about           { left: 2%;    top: 85.0%; width: 31%; height: 15.0%; }
+.hs-support         { left: 34.5%; top: 85.0%; width: 31%; height: 15.0%; }
+.hs-settings-bottom { left: 67%;   top: 85.0%; width: 31%; height: 15.0%; }
 
 .page {
-    display: none;
-
-    position: fixed;
-    inset: 0;
-
     z-index: 20;
-
-    overflow-y: auto;
-
-    background:
-        linear-gradient(
-            180deg,
-            #080a0a,
-            #050606
-        );
 }
 
-.page.active {
-    display: block;
+/* On narrow phones, fill available height without stretching artwork. */
+@media (max-width: 700px) {
+    .exact-home {
+        width: 100%;
+        height: auto;
+        max-height: 100%;
+        aspect-ratio: 1024 / 1464;
+    }
 }
 
-.page-inner {
-    width: 100%;
-    max-width: 540px;
-
-    min-height: 100vh;
-
-    margin: 0 auto;
-
-    padding:
-        calc(18px + env(safe-area-inset-top))
-        20px
-        calc(30px + env(safe-area-inset-bottom));
+/* On wide desktop/Casta screens, keep it portrait and centered. */
+@media (min-width: 701px) {
+    .exact-home {
+        height: 100%;
+        width: auto;
+    }
 }
 
-.page-header {
-    display: grid;
 
-    grid-template-columns:
-        48px 1fr 48px;
-
-    align-items: center;
-
-    min-height: 56px;
-
-    border-bottom: 1px solid var(--line);
-}
-
-.back-button {
-    width: 44px;
-    height: 44px;
-
-    border: 0;
-    background: transparent;
-
+/* =========================================================
+   0.18 POLISHED SETTINGS
+   ========================================================= */
+.settings-page {
     color: #eee;
+    background:
+        linear-gradient(rgba(255,255,255,.012), rgba(255,255,255,.012)),
+        #000;
+}
 
-    font-size: 28px;
+.app-info-inner {
+    max-width: 640px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
 
+.app-info-header {
+    border-bottom-color: #565656;
+}
+
+.terminal-status {
+    margin-top: 12px;
+    padding: 9px 10px;
+    border: 1px solid #202020;
+    color: #8fe600;
+    font-size: 10px;
+    letter-spacing: .7px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #8fe600;
+    box-shadow: 0 0 8px rgba(143,230,0,.35);
+}
+
+.status-right {
+    float: right;
+    color: #666;
+}
+
+.settings-section {
+    margin-top: 19px;
+}
+
+.settings-heading {
+    padding-bottom: 7px;
+    border-bottom: 1px dashed #444;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+}
+
+.setting-row {
+    width: 100%;
+    min-height: 67px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 8px;
+    border: 0;
+    border-bottom: 1px dotted #282828;
+    background: transparent;
+    color: white;
+    text-align: left;
     cursor: pointer;
 }
 
-.page-title {
-    text-align: center;
-
-    font-size: 18px;
-    font-weight: 900;
-
-    letter-spacing: 1px;
+.setting-row:active {
+    background: #080808;
 }
 
-.cyan-text { color: var(--cyan); }
-.orange-text { color: var(--orange); }
-.green-text { color: var(--green); }
-.purple-text { color: var(--purple); }
-.yellow-text { color: var(--yellow); }
-
-
-/* COMMON TOOL */
-
-.field-label {
-    margin-top: 23px;
-    margin-bottom: 8px;
-
-    color: #c8cbc9;
-
-    font-size: 12px;
-    font-weight: 800;
-
-    letter-spacing: .7px;
+.setting-row > span:first-child {
+    min-width: 0;
 }
 
-.tool-input,
-.tool-select {
-    width: 100%;
-
-    min-height: 58px;
-
-    padding: 12px 14px;
-
-    border: 1px solid #303535;
-    border-radius: 8px;
-
-    background: #111414;
-
-    color: white;
-}
-
-.tool-input {
-    font-size: 27px;
-}
-
-.tool-select {
-    font-size: 17px;
-}
-
-.divider {
-    margin-top: 27px;
-    border-top: 1px solid var(--line);
-}
-
-.info-box {
-    margin-top: 24px;
-
-    padding: 22px;
-
-    border: 1px solid var(--line);
-    border-radius: 14px;
-
-    background: var(--panel);
-}
-
-
-/* TABS */
-
-.convert-tabs,
-.portion-tabs,
-.batch-tabs {
-    display: grid;
-
-    margin-top: 12px;
-
-    border-bottom: 1px solid var(--line);
-}
-
-.convert-tabs {
-    grid-template-columns: repeat(3, 1fr);
-}
-
-.portion-tabs,
-.batch-tabs {
-    grid-template-columns: repeat(2, 1fr);
-}
-
-.convert-tab,
-.portion-tab,
-.batch-tab {
-    position: relative;
-
-    padding: 15px 4px;
-
-    border: 0;
-
-    background: transparent;
-
-    color: #c7c9c7;
-
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.convert-tab.active {
-    color: var(--cyan);
-}
-
-.portion-tab.active {
-    color: var(--green);
-}
-
-.batch-tab.active {
-    color: var(--purple);
-}
-
-.convert-tab.active::after,
-.portion-tab.active::after,
-.batch-tab.active::after {
-    content: "";
-
-    position: absolute;
-
-    left: 18%;
-    right: 18%;
-    bottom: -1px;
-
-    height: 2px;
-}
-
-.convert-tab.active::after {
-    background: var(--cyan);
-}
-
-.portion-tab.active::after {
-    background: var(--green);
-}
-
-.batch-tab.active::after {
-    background: var(--purple);
-}
-
-
-/* CONVERT */
-
-.convert-row,
-.portion-row,
-.batch-row {
-    display: grid;
-
-    grid-template-columns:
-        1fr 90px;
-
-    gap: 8px;
-}
-
-.convert-input {
-    text-align: center;
-}
-
-.unit-name {
-    margin-top: 5px;
-    margin-left: 14px;
-
-    color: #9a9f9c;
-
-    font-size: 12px;
-}
-
-.swap-wrap {
-    display: flex;
-    justify-content: center;
-
-    margin: 15px 0 5px;
-}
-
-.swap-button {
-    width: 44px;
-    height: 44px;
-
-    border-radius: 50%;
-
-    border: 1px solid var(--cyan);
-
-    background: #0e1717;
-
-    color: var(--cyan);
-
-    font-size: 24px;
-}
-
-.big-result {
-    padding: 24px 8px 17px;
-
-    text-align: center;
-
-    color: var(--cyan);
-
-    font-size: clamp(52px, 14vw, 72px);
-    font-weight: 900;
-}
-
-.result-unit {
-    text-align: center;
-
-    color: #9ba09d;
-
-    font-size: 13px;
-}
-
-.kitchen-card {
-    margin-top: 18px;
-
-    padding: 17px 16px 20px;
-
-    border: 1px solid #2e3333;
-    border-radius: 8px;
-
-    background: #0c0f0f;
-}
-
-.kitchen-label {
-    color: #d8dbd9;
-
-    font-size: 12px;
-    font-weight: 900;
-}
-
-.kitchen-value {
-    margin-top: 19px;
-
-    text-align: center;
-
-    color: var(--cyan);
-
-    font-size: 30px;
-    font-weight: 700;
-}
-
-.reference-line {
-    margin-top: 23px;
-
-    text-align: center;
-
-    color: #8e9390;
-
-    font-size: 12px;
-}
-
-
-/* SCALE */
-
-.scale-yield-grid {
-    display: grid;
-
-    grid-template-columns:
-        1fr 46px 1fr;
-
-    gap: 8px;
-
-    align-items: end;
-
-    margin-top: 25px;
-}
-
-.scale-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    height: 58px;
-
-    color: var(--orange);
-
-    font-size: 29px;
-}
-
-.scale-input {
-    text-align: center;
-}
-
-.scale-units {
-    margin-top: 6px;
-
-    color: #929795;
-
-    font-size: 12px;
-}
-
-.scale-units.right {
-    text-align: right;
-}
-
-.scale-factor-box {
-    padding: 27px 8px 23px;
-
-    text-align: center;
-}
-
-.scale-factor-label {
-    color: var(--orange);
-
-    font-size: 12px;
-    font-weight: 900;
-}
-
-.scale-factor {
-    margin-top: 8px;
-
-    color: var(--orange);
-
-    font-size: clamp(48px, 13vw, 67px);
-    font-weight: 900;
-}
-
-.scale-percent {
-    margin-top: 7px;
-
-    color: #dc861f;
-
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.quick-title {
-    margin-top: 6px;
-
-    color: var(--orange);
-
-    font-size: 12px;
-    font-weight: 900;
-}
-
-.quick-row,
-.quick-result {
-    display: grid;
-
-    grid-template-columns:
-        1fr 88px;
-
-    gap: 8px;
-
-    margin-top: 12px;
-}
-
-.math-symbol {
-    padding: 11px 0 3px;
-
-    text-align: center;
-
-    font-size: 26px;
-}
-
-.quick-output {
-    border-color: #6b4017;
-
-    color: var(--orange);
-
-    font-weight: 700;
-}
-
-.scale-kitchen-format {
-    margin-top: 8px;
-
-    text-align: center;
-
-    color: var(--orange);
-
-    font-size: 22px;
-    font-weight: 700;
-}
-
-
-/* PORTION */
-
-.portion-mode,
-.batch-mode {
-    display: none;
-}
-
-.portion-mode.active,
-.batch-mode.active {
+.setting-row strong {
     display: block;
-}
-
-.portion-output,
-.batch-output {
-    margin-top: 24px;
-
-    padding: 18px 4px;
-
-    text-align: center;
-}
-
-.portion-output-label,
-.batch-output-label {
-    color: #aeb4b0;
-
-    font-size: 12px;
-    font-weight: 800;
-
-    letter-spacing: .7px;
-}
-
-.portion-primary {
-    margin-top: 8px;
-
-    color: var(--green);
-
-    font-size: clamp(42px, 12vw, 62px);
-    font-weight: 900;
-
-    line-height: 1.05;
-}
-
-.portion-secondary {
-    margin-top: 5px;
-
-    color: var(--green);
-
-    font-size: 28px;
-    font-weight: 800;
-}
-
-.portion-approx {
-    margin-top: 6px;
-
-    color: #6ca72d;
-
-    font-size: 21px;
-}
-
-
-/* BATCH */
-
-.batch-primary {
-    margin-top: 8px;
-
-    color: var(--purple);
-
-    font-size: clamp(42px, 12vw, 62px);
-    font-weight: 900;
-
-    line-height: 1.05;
-}
-
-.batch-secondary {
-    margin-top: 6px;
-
-    color: #cfa9ff;
-
-    font-size: 24px;
-    font-weight: 800;
-}
-
-.batch-note {
-    margin-top: 6px;
-
-    color: #9473b7;
-
-    font-size: 14px;
-}
-
-.batch-summary {
-    margin-top: 22px;
-
-    border-top: 1px solid var(--line);
-}
-
-.batch-summary-row {
-    display: flex;
-    justify-content: space-between;
-
-    gap: 16px;
-
-    padding: 15px 0;
-
-    border-bottom: 1px solid var(--line);
-}
-
-.batch-summary-label {
-    color: #929795;
-
-    font-size: 12px;
-    font-weight: 800;
-
-    letter-spacing: .7px;
-}
-
-.batch-summary-value {
-    color: var(--purple);
-
-    font-size: 18px;
-    font-weight: 900;
-
-    text-align: right;
-}
-
-.pan-reference {
-    margin-top: 27px;
-
-    padding-top: 21px;
-
-    border-top: 1px solid var(--line);
-}
-
-.pan-title {
-    color: var(--purple);
-
-    font-size: 12px;
-    font-weight: 900;
-
-    letter-spacing: 1px;
-}
-
-.pan-card {
-    margin-top: 12px;
-
-    padding: 16px;
-
-    border: 1px solid #3e2a54;
-    border-radius: 9px;
-
-    background: #100c14;
-}
-
-.pan-name {
-    color: #ead9ff;
-
-    font-size: 17px;
-    font-weight: 900;
-}
-
-.pan-detail {
-    margin-top: 6px;
-
-    color: #9e8bad;
-
+    color: #f1f1f1;
     font-size: 13px;
+    line-height: 1.25;
+}
+
+.setting-row small {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.setting-value {
+    flex: 0 0 auto;
+    min-width: 48px;
+    padding: 8px 9px;
+    border: 1px solid #454545;
+    color: var(--yellow);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.setting-value.on {
+    border-color: #756700;
+    color: var(--yellow);
+}
+
+.terminal-select {
+    flex: 0 0 auto;
+    min-width: 82px;
+    min-height: 40px;
+    border: 1px solid #454545;
+    border-radius: 0;
+    background: #050505;
+    color: var(--yellow);
+    padding: 7px 9px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.danger-section {
+    margin-bottom: 20px;
+}
+
+.terminal-danger {
+    width: 100%;
+    margin-top: 11px;
+    min-height: 46px;
+    border: 1px solid #663535;
+    background: #080202;
+    color: #ff7d7d;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.settings-footnote {
+    margin-top: 9px;
+    color: #666;
+    font-size: 9px;
     line-height: 1.45;
 }
 
-
-/* INFO */
-
-.page-body {
-    padding-top: 25px;
+.build-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0 4px;
+    border-top: 1px dashed #444;
+    color: #555;
+    font-size: 9px;
 }
 
-.page-body h2 {
-    margin: 0 0 10px;
-
-    font-size: 27px;
+.build-footer span:nth-child(2) {
+    color: var(--yellow);
 }
 
-.page-body p {
-    color: var(--muted);
+@media (max-height: 700px) {
+    .setting-row {
+        min-height: 55px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
 
+    .settings-section {
+        margin-top: 13px;
+    }
+}
+
+
+/* =========================================================
+   0.19 POLISHED ABOUT
+   ========================================================= */
+
+.about-page {
+    background:
+        linear-gradient(rgba(255,255,255,.01), rgba(255,255,255,.01)),
+        #000;
+    color: #eee;
+}
+
+.about-status .status-dot {
+    background: var(--cyan);
+    box-shadow: 0 0 8px rgba(32,219,232,.35);
+}
+
+.about-status {
+    color: var(--cyan);
+}
+
+.about-hero {
+    margin-top: 18px;
+    padding: 20px 10px 18px;
+    border: 1px solid #222;
+    background: #020202;
+    text-align: center;
+}
+
+.about-brand {
+    color: white;
+    font-size: clamp(31px, 9vw, 50px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    line-height: 1;
+}
+
+.about-brand span {
+    color: var(--yellow);
+}
+
+.about-kicker {
+    margin-top: 10px;
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.about-build {
+    margin-top: 9px;
+    color: #666;
+    font-size: 9px;
+    letter-spacing: .8px;
+}
+
+.about-section {
+    margin-top: 20px;
+}
+
+.about-copy {
+    padding: 13px 8px 2px;
+    color: #aaa;
+    font-size: 12px;
     line-height: 1.6;
 }
 
-.tip-options {
+.about-grid {
     display: grid;
-
-    gap: 10px;
-
-    margin-top: 22px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 18px;
 }
 
-.tip {
-    padding: 17px;
+.about-card {
+    min-height: 130px;
+    padding: 13px;
+    border: 1px solid #282828;
+    background: #020202;
+}
 
-    border: 1px solid #625315;
-    border-radius: 10px;
+.about-card-code {
+    font-size: 10px;
+    font-weight: 800;
+}
 
-    background: #171509;
+.about-card strong {
+    display: block;
+    margin-top: 10px;
+    color: white;
+    font-size: 13px;
+}
 
+.about-card p {
+    margin: 7px 0 0;
+    color: #777;
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.about-principle,
+.about-version-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 8px;
+    border-bottom: 1px dotted #282828;
+    font-size: 11px;
+}
+
+.about-principle span,
+.about-version-row span {
+    color: #888;
+}
+
+.about-principle b {
+    color: var(--green);
+}
+
+.about-version-row strong {
     color: var(--yellow);
+    text-align: right;
+}
 
+.about-signoff {
+    margin: 24px 0 10px;
+    padding: 14px 8px;
+    border-top: 1px dashed #444;
+    border-bottom: 1px dashed #444;
+    color: #666;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: .7px;
+}
+
+@media (max-width: 380px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   0.20 POLISHED SUPPORT
+   ========================================================= */
+
+.support-page {
+    background:
+        linear-gradient(rgba(255,255,255,.01), rgba(255,255,255,.01)),
+        #000;
+    color: #eee;
+}
+
+.support-status {
+    color: var(--yellow);
+}
+
+.support-dot {
+    background: var(--yellow);
+    box-shadow: 0 0 8px rgba(255,212,0,.35);
+}
+
+.support-hero {
+    margin-top: 18px;
+    padding: 22px 12px 20px;
+    border: 1px solid #302900;
+    background: #050400;
+    text-align: center;
+}
+
+.support-mark {
+    color: var(--yellow);
+    font-size: 42px;
+    line-height: 1;
+}
+
+.support-title {
+    margin-top: 12px;
+    color: white;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.support-subtitle {
+    margin-top: 7px;
+    color: var(--yellow);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.support-section {
+    margin-top: 20px;
+}
+
+.support-copy {
+    padding: 13px 8px 2px;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.support-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.support-tier {
+    min-height: 108px;
+    border: 1px solid #3f3600;
+    background: #030300;
+    color: white;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.support-tier:active {
+    background: #0a0900;
+}
+
+.support-tier.featured {
+    border-color: var(--yellow);
+    box-shadow: inset 0 0 0 1px rgba(255,212,0,.15);
+}
+
+.tier-amount {
+    display: block;
+    color: var(--yellow);
+    font-size: 25px;
     font-weight: 900;
 }
 
-.small {
-    color: #707572;
+.tier-name {
+    display: block;
+    margin-top: 8px;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+}
 
-    font-size: 12px;
+.tier-note {
+    display: block;
+    margin-top: 7px;
+    color: #666;
+    font-size: 8px;
+    line-height: 1.2;
+}
+
+.featured .tier-note {
+    color: var(--yellow);
+}
+
+.support-disclaimer {
+    margin-top: 10px;
+    color: #666;
+    font-size: 9px;
     line-height: 1.5;
 }
 
+.support-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 8px;
+    border-bottom: 1px dotted #282828;
+    font-size: 11px;
+}
 
-@media (min-width: 700px) {
+.support-line span {
+    color: #888;
+}
 
-    body {
-        padding: 20px 0;
+.support-line strong {
+    color: var(--green);
+    text-align: right;
+}
+
+.restore-button {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 11px;
+    border: 1px solid #454545;
+    background: #020202;
+    color: #ddd;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.restore-button:active {
+    background: #080808;
+}
+
+.support-footer {
+    margin-top: 20px;
+}
+
+@media (max-width: 390px) {
+    .support-options {
+        grid-template-columns: 1fr;
     }
 
-    .app {
-        min-height: calc(100vh - 40px);
-
-        border: 1px solid #202525;
-        border-radius: 24px;
-
-        background: rgba(5,7,7,.75);
+    .support-tier {
+        min-height: 74px;
     }
+}
+
+
+/* =========================================================
+   0.21 CASH APP SUPPORT
+   ========================================================= */
+.cashapp-panel {
+    margin-top: 12px;
+    padding: 14px 12px;
+    border: 1px solid #244a24;
+    background: #010501;
+    text-align: center;
+}
+
+.cashapp-label {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.cashapp-tag {
+    margin-top: 7px;
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.cashapp-status {
+    margin-top: 6px;
+    color: #666;
+    font-size: 8px;
+    letter-spacing: .8px;
+}
+
+
+/* =========================================================
+   0.22 RELEASE CANDIDATE HARDENING
+   ========================================================= */
+.release-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.release-state::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+}
+body.offline .release-state::before {
+    background: var(--yellow);
 }
 
 </style>
 </head>
-
-
 <body>
+<main class="exact-stage">
+    <div class="exact-home">
+        <img
+            class="exact-home-image"
+            src="./home-mockup-clean.png"
+            alt="PREP//MATH"
+        >
 
-<main class="app">
+        <button class="home-hotspot hs-menu" aria-label="Menu" onclick="openPage('aboutPage')"></button>
+        <button class="home-hotspot hs-settings-top" aria-label="Settings" onclick="openPage('settingsPage')"></button>
 
-<header class="topbar">
+        <button class="home-hotspot hs-convert" aria-label="Convert" onclick="openTool('convert')"></button>
+        <button class="home-hotspot hs-scale" aria-label="Scale" onclick="openTool('scale')"></button>
+        <button class="home-hotspot hs-portion" aria-label="Portion" onclick="openTool('portion')"></button>
+        <button class="home-hotspot hs-batch" aria-label="Batch" onclick="openTool('batch')"></button>
 
-<button
-    class="icon-button"
-    onclick="openPage('aboutPage')"
->
-    ☰
-</button>
-
-<button
-    class="icon-button"
-    onclick="openPage('settingsPage')"
->
-    ⚙
-</button>
-
-</header>
-
-
-<section class="brand">
-
-<h1 class="logo">
-    PREP<span class="slashes">//</span>MATH
-</h1>
-
-<div class="tagline">
-    KITCHEN CALCULATOR FOR COOKS
-</div>
-
-<div class="promise">
-    NO ADS. NO ACCOUNT.<br>
-    <strong>JUST KITCHEN MATH.</strong>
-</div>
-
-</section>
-
-
-<section class="tool-grid">
-
-<div
-    class="tool-card convert"
-    onclick="openTool('convert')"
->
-    <div class="tool-icon">⚗</div>
-    <div class="tool-name">CONVERT</div>
-    <div class="tool-description">
-        Units &amp;<br>
-        Temperatures
+        <button class="home-hotspot hs-about" aria-label="About" onclick="openPage('aboutPage')"></button>
+        <button class="home-hotspot hs-support" aria-label="Support" onclick="openPage('supportPage')"></button>
+        <button class="home-hotspot hs-settings-bottom" aria-label="Settings" onclick="openPage('settingsPage')"></button>
     </div>
-</div>
-
-
-<div
-    class="tool-card scale"
-    onclick="openTool('scale')"
->
-    <div class="tool-icon">⚖</div>
-    <div class="tool-name">SCALE</div>
-    <div class="tool-description">
-        Recipe Scaling<br>
-        Made Simple
-    </div>
-</div>
-
-
-<div
-    class="tool-card portion"
-    onclick="openTool('portion')"
->
-    <div class="tool-icon">◒</div>
-    <div class="tool-name">PORTION</div>
-    <div class="tool-description">
-        Portions, Yield<br>
-        &amp; Weight
-    </div>
-</div>
-
-
-<div
-    class="tool-card batch"
-    onclick="openTool('batch')"
->
-    <div class="tool-icon">▱</div>
-    <div class="tool-name">BATCH</div>
-    <div class="tool-description">
-        Pans, Batches<br>
-        &amp; Volumes
-    </div>
-</div>
-
-</section>
-
-
-<section class="bottom-actions">
-
-<button
-    class="bottom-button"
-    onclick="openPage('aboutPage')"
->
-    <span class="bottom-icon">ⓘ</span>
-    <span class="bottom-label">About</span>
-</button>
-
-
-<button
-    class="bottom-button"
-    onclick="openPage('tipPage')"
->
-    <span class="bottom-icon">☕</span>
-    <span class="bottom-label">Tip Jar</span>
-</button>
-
-
-<button
-    class="bottom-button"
-    onclick="openPage('settingsPage')"
->
-    <span class="bottom-icon">⚙</span>
-    <span class="bottom-label">Settings</span>
-</button>
-
-</section>
-
-
-<section class="product-strip">
-
-<div class="product-point fast">
-    <div class="product-title">⚡ FAST</div>
-    <div class="product-copy">Answers in seconds.</div>
-</div>
-
-<div class="product-point ready">
-    <div class="product-title">✋ KITCHEN READY</div>
-    <div class="product-copy">Big controls. Glove friendly.</div>
-</div>
-
-<div class="product-point offline">
-    <div class="product-title">◉ OFFLINE</div>
-    <div class="product-copy">Built to work without signal.</div>
-</div>
-
-<div class="product-point private">
-    <div class="product-title">◇ PRIVATE</div>
-    <div class="product-copy">No account. Local by design.</div>
-</div>
-
-</section>
-
 </main>
+<section id="convertPage" class="page convert-page"><div class="page-inner"><header class="page-header"><button class="back-button" onclick="closePage('convertPage')">&lt; BACK</button><div class="page-title">[01] CONVERT</div><div class="page-code">v0.14</div></header><div class="tabs three"><button id="tabWeight" class="tab active" onclick="setConvertType('weight')">WEIGHT</button><button id="tabVolume" class="tab" onclick="setConvertType('volume')">VOLUME</button><button id="tabTemp" class="tab" onclick="setConvertType('temperature')">TEMP</button></div><div class="field-label">FROM</div><div class="row-two"><input id="convertFromAmount" class="input" type="number" inputmode="decimal" value="2.75" oninput="runConversion()"><select id="convertFromUnit" class="select" onchange="runConversion()"></select></div><button class="swap" onclick="swapConversion()">[⇅]</button><div class="field-label">TO</div><div class="row-two"><input id="convertToAmount" class="input" type="text" readonly><select id="convertToUnit" class="select" onchange="runConversion()"></select></div><div class="result-box"><div class="result-label">RESULT</div><div id="convertBigResult" class="result-main cyan-text">—</div><div id="convertResultUnit" class="result-note"></div></div><div class="result-box"><div class="result-label">KITCHEN FORMAT</div><div id="kitchenFormat" class="result-sub cyan-text">—</div><div id="conversionReference" class="result-note"></div></div></div></section>
+<section id="scalePage" class="page scale-page"><div class="page-inner"><header class="page-header"><button class="back-button" onclick="closePage('scalePage')">&lt; BACK</button><div class="page-title">[02] SCALE</div><div class="page-code">v0.14</div></header><div class="yield-grid"><div><div class="field-label">ORIGINAL YIELD</div><input id="scaleOriginalYield" class="input" type="number" inputmode="decimal" value="80" oninput="runScale()"></div><div class="arrow">→</div><div><div class="field-label">NEEDED YIELD</div><input id="scaleNeededYield" class="input" type="number" inputmode="decimal" value="175" oninput="runScale()"></div></div><div class="factor-display"><div class="result-label">SCALE FACTOR</div><div id="scaleFactor" class="factor-main orange-text"></div><div id="scalePercent" class="result-note"></div></div><div class="divider"></div><div class="field-label">QUICK CALCULATOR</div><div class="row-two"><input id="quickAmount" class="input" type="number" inputmode="decimal" value="50" oninput="runQuickScale()"><select id="quickUnit" class="select" onchange="runQuickScale()"><option value="lb">lb</option><option value="oz">oz</option><option value="kg">kg</option><option value="g">g</option><option value="gal">gal</option><option value="qt">qt</option><option value="pt">pt</option><option value="cup">cup</option><option value="floz">fl oz</option><option value="tbsp">tbsp</option><option value="tsp">tsp</option><option value="each">each</option></select></div><div class="result-box"><div class="result-label">SCALED AMOUNT</div><div class="row-two"><input id="quickResult" class="input orange-text" type="text" readonly><select id="quickResultUnit" class="select" disabled></select></div><div id="scaleKitchenFormat" class="result-sub orange-text"></div></div></div></section>
+<section id="portionPage" class="page portion-page"><div class="page-inner"><header class="page-header"><button class="back-button" onclick="closePage('portionPage')">&lt; BACK</button><div class="page-title">[03] PORTION</div><div class="page-code">v0.14</div></header><div class="tabs two"><button id="portionNeedTab" class="tab active" onclick="setPortionMode('need')">NEED TOTAL</button><button id="portionHaveTab" class="tab" onclick="setPortionMode('have')">HAVE TOTAL</button></div><div id="portionNeedMode" class="mode active"><div class="field-label">PORTIONS NEEDED</div><input id="portionCount" class="input" type="number" inputmode="numeric" value="165" oninput="runPortionNeed()"><div class="field-label">PORTION SIZE</div><div class="row-two"><input id="portionNeedSize" class="input" type="number" inputmode="decimal" value="6" oninput="runPortionNeed()"><select id="portionNeedUnit" class="select" onchange="runPortionNeed()"><option value="oz">oz</option><option value="lb">lb</option><option value="g">g</option><option value="kg">kg</option></select></div><div class="result-box"><div class="result-label">TOTAL PRODUCT</div><div id="portionNeedPrimary" class="result-main green-text"></div><div id="portionNeedMixed" class="result-sub green-text"></div><div id="portionNeedApprox" class="result-note"></div></div></div><div id="portionHaveMode" class="mode"><div class="field-label">TOTAL PRODUCT</div><div class="row-two"><input id="haveProduct" class="input" type="number" inputmode="decimal" value="18" oninput="runPortionHave()"><select id="haveProductUnit" class="select" onchange="runPortionHave()"><option value="lb">lb</option><option value="oz">oz</option><option value="g">g</option><option value="kg">kg</option></select></div><div class="field-label">PORTION SIZE</div><div class="row-two"><input id="havePortionSize" class="input" type="number" inputmode="decimal" value="5" oninput="runPortionHave()"><select id="havePortionUnit" class="select" onchange="runPortionHave()"><option value="oz">oz</option><option value="lb">lb</option><option value="g">g</option><option value="kg">kg</option></select></div><div class="result-box"><div class="result-label">FULL PORTIONS</div><div id="haveFullPortions" class="result-main green-text"></div><div id="haveExactYield" class="result-sub green-text"></div><div id="haveLeftover" class="result-note"></div></div></div></div></section>
+<section id="batchPage" class="page batch-page"><div class="page-inner"><header class="page-header"><button class="back-button" onclick="closePage('batchPage')">&lt; BACK</button><div class="page-title">[04] BATCH</div><div class="page-code">v0.14</div></header><div class="tabs two"><button id="batchPortionTab" class="tab active" onclick="setBatchMode('portions')">BY PORTIONS</button><button id="batchWeightTab" class="tab" onclick="setBatchMode('weight')">BY WEIGHT</button></div><div id="batchPortionsMode" class="mode active"><div class="field-label">PORTIONS NEEDED</div><input id="batchNeededPortions" class="input" type="number" inputmode="numeric" value="175" oninput="runBatchPortions()"><div class="field-label">BUFFER %</div><input id="batchBuffer" class="input" type="number" inputmode="decimal" value="5" oninput="runBatchPortions()"><div class="field-label">PORTIONS PER BATCH</div><input id="batchPortionsPerBatch" class="input" type="number" inputmode="decimal" value="40" oninput="runBatchPortions()"><div class="field-label">PORTIONS PER PAN</div><input id="batchPortionsPerPan" class="input" type="number" inputmode="decimal" value="20" oninput="runBatchPortions()"><div class="result-box"><div class="result-label">FULL BATCHES</div><div id="batchPortionBatches" class="result-main purple-text"></div><div id="batchPortionActual" class="result-sub purple-text"></div><div id="batchPortionPans" class="result-note"></div></div><div id="batchPortionSummary" class="summary"></div></div><div id="batchWeightMode" class="mode"><div class="field-label">TOTAL PRODUCT NEEDED</div><div class="row-two"><input id="batchWeightNeeded" class="input" type="number" inputmode="decimal" value="50" oninput="runBatchWeight()"><select id="batchWeightNeededUnit" class="select" onchange="runBatchWeight()"><option value="lb">lb</option><option value="oz">oz</option><option value="kg">kg</option><option value="g">g</option></select></div><div class="field-label">YIELD PER BATCH</div><div class="row-two"><input id="batchWeightPerBatch" class="input" type="number" inputmode="decimal" value="12" oninput="runBatchWeight()"><select id="batchWeightPerBatchUnit" class="select" onchange="runBatchWeight()"><option value="lb">lb</option><option value="oz">oz</option><option value="kg">kg</option><option value="g">g</option></select></div><div class="result-box"><div class="result-label">FULL BATCHES</div><div id="batchWeightBatches" class="result-main purple-text"></div><div id="batchWeightActual" class="result-sub purple-text"></div><div id="batchWeightOverage" class="result-note"></div></div><div id="batchWeightSummary" class="summary"></div></div><div class="pan-reference"><div class="pan-title">HOTEL PAN QUICK REFERENCE</div><div class="pan-grid"><div class="pan-item"><strong>FULL</strong><span>12 × 20 in</span></div><div class="pan-item"><strong>HALF</strong><span>2 per full footprint</span></div><div class="pan-item"><strong>THIRD</strong><span>3 per full footprint</span></div><div class="pan-item"><strong>SIXTH</strong><span>6 per full footprint</span></div></div></div></div></section>
+<section id="aboutPage" class="page about-page">
+<div class="page-inner app-info-inner">
+    <header class="page-header app-info-header">
+        <button class="back-button" onclick="closePage('aboutPage')">&lt; BACK</button>
+        <div class="page-title cyan-text">[ ABOUT ]</div>
+        <div class="page-code">v0.22</div>
+    </header>
 
+    <div class="terminal-status about-status">
+        <span class="status-dot"></span>
+        SYSTEM READY
+        <span class="status-right">OFFLINE ENGINE ACTIVE</span>
+    </div>
 
-<!-- CONVERT -->
+    <section class="about-hero">
+        <div class="about-brand">PREP<span>//</span>MATH</div>
+        <div class="about-kicker">KITCHEN UTILITY SYSTEM</div>
+        <div class="about-build">BUILD 0.22</div>
+    </section>
 
-<section id="convertPage" class="page">
+    <section class="about-section">
+        <div class="settings-heading">[ PURPOSE ]</div>
+        <div class="about-copy">
+            PREP//MATH is a fast kitchen calculator built for working cooks,
+            bakers and chefs. It handles the everyday math that slows down prep:
+            conversions, scaling, portions and batches.
+        </div>
+    </section>
 
-<div class="page-inner">
+    <section class="about-grid">
+        <div class="about-card">
+            <div class="about-card-code cyan-text">01</div>
+            <strong>FAST</strong>
+            <p>Answers without digging through menus or recipe websites.</p>
+        </div>
 
-<header class="page-header">
+        <div class="about-card">
+            <div class="about-card-code green-text">02</div>
+            <strong>OFFLINE</strong>
+            <p>Core calculator functions keep working without Wi‑Fi or cell service.</p>
+        </div>
 
-<button
-    class="back-button"
-    onclick="closePage('convertPage')"
->
-    ←
-</button>
+        <div class="about-card">
+            <div class="about-card-code yellow-text">03</div>
+            <strong>PRIVATE</strong>
+            <p>No account required. Core settings and preferences stay on this device.</p>
+        </div>
 
-<div class="page-title cyan-text">
-    CONVERT
+        <div class="about-card">
+            <div class="about-card-code purple-text">04</div>
+            <strong>KITCHEN READY</strong>
+            <p>Big controls, quick results and a layout designed for real prep work.</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="settings-heading">[ PRINCIPLES ]</div>
+
+        <div class="about-principle">
+            <span>NO ADS</span>
+            <b>YES</b>
+        </div>
+
+        <div class="about-principle">
+            <span>NO ACCOUNT REQUIRED</span>
+            <b>YES</b>
+        </div>
+
+        <div class="about-principle">
+            <span>OFFLINE FIRST</span>
+            <b>YES</b>
+        </div>
+
+        <div class="about-principle">
+            <span>CORE MATH RUNS LOCALLY</span>
+            <b>YES</b>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="settings-heading">[ VERSION ]</div>
+
+        <div class="about-version-row">
+            <span>PREP//MATH</span>
+            <strong>0.19</strong>
+        </div>
+
+        <div class="about-version-row">
+            <span>APP TYPE</span>
+            <strong>PWA</strong>
+        </div>
+
+        <div class="about-version-row">
+            <span>MODE</span>
+            <strong>OFFLINE READY</strong>
+        </div>
+    </section>
+
+    <div class="about-signoff">
+        BUILT FOR KITCHENS.<br>
+        DESIGNED TO STAY OUT OF THE WAY.
+    </div>
 </div>
-
-<div></div>
-
-</header>
-
-
-<div class="convert-tabs">
-
-<button
-    id="tabWeight"
-    class="convert-tab active"
-    onclick="setConvertType('weight')"
->
-    WEIGHT
-</button>
-
-<button
-    id="tabVolume"
-    class="convert-tab"
-    onclick="setConvertType('volume')"
->
-    VOLUME
-</button>
-
-<button
-    id="tabTemp"
-    class="convert-tab"
-    onclick="setConvertType('temperature')"
->
-    TEMP
-</button>
-
-</div>
-
-
-<div class="field-label">
-    FROM
-</div>
-
-<div class="convert-row">
-
-<input
-    id="convertFromAmount"
-    class="tool-input convert-input"
-    type="number"
-    inputmode="decimal"
-    value="2.75"
-    oninput="runConversion()"
->
-
-<select
-    id="convertFromUnit"
-    class="tool-select"
-    onchange="runConversion()"
-></select>
-
-</div>
-
-
-<div
-    id="convertFromName"
-    class="unit-name"
-></div>
-
-
-<div class="swap-wrap">
-
-<button
-    class="swap-button"
-    onclick="swapConversion()"
->
-    ⇅
-</button>
-
-</div>
-
-
-<div class="field-label">
-    TO
-</div>
-
-<div class="convert-row">
-
-<input
-    id="convertToAmount"
-    class="tool-input convert-input"
-    type="text"
-    readonly
->
-
-<select
-    id="convertToUnit"
-    class="tool-select"
-    onchange="runConversion()"
-></select>
-
-</div>
-
-
-<div
-    id="convertToName"
-    class="unit-name"
-></div>
-
-
-<div class="divider"></div>
-
-
-<div
-    id="convertBigResult"
-    class="big-result"
->
-    —
-</div>
-
-
-<div
-    id="convertResultUnit"
-    class="result-unit"
-></div>
-
-
-<div class="kitchen-card">
-
-<div class="kitchen-label">
-    KITCHEN FORMAT
-</div>
-
-<div
-    id="kitchenFormat"
-    class="kitchen-value"
->
-    —
-</div>
-
-</div>
-
-
-<div
-    id="conversionReference"
-    class="reference-line"
-></div>
-
-</div>
-
 </section>
+<section id="supportPage" class="page support-page">
+<div class="page-inner app-info-inner">
+    <header class="page-header app-info-header">
+        <button class="back-button" onclick="closePage('supportPage')">&lt; BACK</button>
+        <div class="page-title yellow-text">[ SUPPORT ]</div>
+        <div class="page-code">v0.22</div>
+    </header>
 
+    <div class="terminal-status support-status">
+        <span class="status-dot support-dot"></span>
+        SUPPORT CHANNEL READY
+        <span class="status-right">OPTIONAL</span>
+    </div>
 
-<!-- SCALE -->
+    <section class="support-hero">
+        <div class="support-mark">♡⚒</div>
+        <div class="support-title">SUPPORT PREP//MATH</div>
+        <div class="support-subtitle">FREE TOOL. NO PRESSURE.</div>
+    </section>
 
-<section id="scalePage" class="page">
+    <section class="support-section">
+        <div class="settings-heading">[ WHY SUPPORT ]</div>
+        <div class="support-copy">
+            PREP//MATH is free to use, has no ads, and does not require an account.
+            If it saves you time in the kitchen and you want to help keep the project
+            moving, you can make an optional contribution through Cash App.
+        </div>
+    </section>
 
-<div class="page-inner">
+    <section class="support-section">
+        <div class="settings-heading">[ SUPPORT OPTIONS ]</div>
 
-<header class="page-header">
+        <div class="support-options">
+            <button class="support-tier" type="button" onclick="openCashAppSupport(2)">
+                <span class="tier-amount">$2</span>
+                <span class="tier-name">COFFEE</span>
+                <span class="tier-note">SMALL SUPPORT</span>
+            </button>
 
-<button
-    class="back-button"
-    onclick="closePage('scalePage')"
->
-    ←
-</button>
+            <button class="support-tier featured" type="button" onclick="openCashAppSupport(5)">
+                <span class="tier-amount">$5</span>
+                <span class="tier-name">SHIFT MEAL</span>
+                <span class="tier-note">MOST POPULAR</span>
+            </button>
 
-<div class="page-title orange-text">
-    SCALE
+            <button class="support-tier" type="button" onclick="openCashAppSupport(10)">
+                <span class="tier-amount">$10</span>
+                <span class="tier-name">KEEP IT GOING</span>
+                <span class="tier-note">BIG SUPPORT</span>
+            </button>
+        </div>
+
+        <div class="support-disclaimer">
+            Support is always optional. No feature is locked behind a contribution.
+        </div>
+    </section>
+
+    <section class="support-section">
+        <div class="settings-heading">[ WHAT SUPPORT HELPS WITH ]</div>
+
+        <div class="support-line">
+            <span>APP MAINTENANCE</span>
+            <strong>ACTIVE</strong>
+        </div>
+
+        <div class="support-line">
+            <span>NEW KITCHEN TOOLS</span>
+            <strong>PLANNED</strong>
+        </div>
+
+        <div class="support-line">
+            <span>STORE FEES / PUBLISHING</span>
+            <strong>SUPPORTED</strong>
+        </div>
+
+        <div class="support-line">
+            <span>NO ADS</span>
+            <strong>STAYS</strong>
+        </div>
+    </section>
+
+    <section class="support-section">
+        <div class="settings-heading">[ PAYMENT ]</div>
+
+        <div class="cashapp-panel">
+            <div class="cashapp-label">CASH APP</div>
+            <div class="cashapp-tag">$secondwavey</div>
+            <div class="cashapp-status">EXTERNAL SUPPORT LINK</div>
+        </div>
+
+        <div class="support-disclaimer">
+            Contributions are voluntary. No goods, digital content, features,
+            upgrades, or other benefits are provided in exchange for support.
+            Cash App opens outside PREP//MATH to complete the payment.
+        </div>
+    </section>
+
+    <div class="build-footer support-footer">
+        <span>PREP//MATH</span>
+        <span>BUILD 0.22</span>
+        <span>SUPPORT OPTIONAL</span>
+    </div>
 </div>
-
-<div></div>
-
-</header>
-
-
-<div class="scale-yield-grid">
-
-<div>
-
-<div class="field-label">
-    ORIGINAL YIELD
-</div>
-
-<input
-    id="scaleOriginalYield"
-    class="tool-input scale-input"
-    type="number"
-    inputmode="decimal"
-    value="80"
-    oninput="runScale()"
->
-
-<div class="scale-units">
-    portions
-</div>
-
-</div>
-
-
-<div class="scale-arrow">
-    →
-</div>
-
-
-<div>
-
-<div class="field-label">
-    NEEDED YIELD
-</div>
-
-<input
-    id="scaleNeededYield"
-    class="tool-input scale-input"
-    type="number"
-    inputmode="decimal"
-    value="175"
-    oninput="runScale()"
->
-
-<div class="scale-units right">
-    portions
-</div>
-
-</div>
-
-</div>
-
-
-<div class="divider"></div>
-
-
-<div class="scale-factor-box">
-
-<div class="scale-factor-label">
-    SCALE FACTOR
-</div>
-
-<div
-    id="scaleFactor"
-    class="scale-factor"
-></div>
-
-<div
-    id="scalePercent"
-    class="scale-percent"
-></div>
-
-</div>
-
-
-<div class="divider"></div>
-
-
-<div class="quick-title">
-    QUICK CALCULATOR
-</div>
-
-
-<div class="quick-row">
-
-<input
-    id="quickAmount"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="50"
-    oninput="runQuickScale()"
->
-
-<select
-    id="quickUnit"
-    class="tool-select"
-    onchange="runQuickScale()"
->
-
-<option value="lb">lb</option>
-<option value="oz">oz</option>
-<option value="kg">kg</option>
-<option value="g">g</option>
-<option value="gal">gal</option>
-<option value="qt">qt</option>
-<option value="pt">pt</option>
-<option value="cup">cup</option>
-<option value="floz">fl oz</option>
-<option value="tbsp">tbsp</option>
-<option value="tsp">tsp</option>
-<option value="each">each</option>
-
-</select>
-
-</div>
-
-
-<div class="math-symbol">
-    ×
-</div>
-
-
-<input
-    id="quickFactor"
-    class="tool-input scale-input"
-    type="text"
-    readonly
->
-
-
-<div class="math-symbol">
-    =
-</div>
-
-
-<div class="quick-result">
-
-<input
-    id="quickResult"
-    class="tool-input quick-output"
-    type="text"
-    readonly
->
-
-<select
-    id="quickResultUnit"
-    class="tool-select"
-    disabled
-></select>
-
-</div>
-
-
-<div
-    id="scaleKitchenFormat"
-    class="scale-kitchen-format"
-></div>
-
-</div>
-
 </section>
+<section id="settingsPage" class="page settings-page">
+<div class="page-inner app-info-inner">
+    <header class="page-header app-info-header">
+        <button class="back-button" onclick="closePage('settingsPage')">&lt; BACK</button>
+        <div class="page-title yellow-text">[ SETTINGS ]</div>
+        <div class="page-code">v0.22</div>
+    </header>
 
+    <div class="terminal-status">
+        <span class="status-dot"></span>
+        SYSTEM READY
+        <span class="status-right">LOCAL CONFIG</span>
+    </div>
 
-<!-- PORTION -->
+    <div class="settings-section">
+        <div class="settings-heading">[ DISPLAY ]</div>
 
-<section id="portionPage" class="page">
+        <button class="setting-row" type="button" onclick="toggleSetting('keepAwake')">
+            <span>
+                <strong>KEEP SCREEN AWAKE</strong>
+                <small>Prevent sleep while PREP//MATH is open.</small>
+            </span>
+            <span id="keepAwakeValue" class="setting-value">OFF</span>
+        </button>
+    </div>
 
-<div class="page-inner">
+    <div class="settings-section">
+        <div class="settings-heading">[ DEFAULT UNITS ]</div>
 
-<header class="page-header">
+        <label class="setting-row">
+            <span>
+                <strong>WEIGHT</strong>
+                <small>Default unit when weight tools open.</small>
+            </span>
+            <select id="defaultWeight" class="terminal-select" onchange="savePrepSettings()">
+                <option value="lb">LB</option>
+                <option value="kg">KG</option>
+            </select>
+        </label>
 
-<button
-    class="back-button"
-    onclick="closePage('portionPage')"
->
-    ←
-</button>
+        <label class="setting-row">
+            <span>
+                <strong>VOLUME</strong>
+                <small>Default unit for volume conversion.</small>
+            </span>
+            <select id="defaultVolume" class="terminal-select" onchange="savePrepSettings()">
+                <option value="qt">QT</option>
+                <option value="l">L</option>
+            </select>
+        </label>
 
-<div class="page-title green-text">
-    PORTION
+        <label class="setting-row">
+            <span>
+                <strong>TEMPERATURE</strong>
+                <small>Default temperature scale.</small>
+            </span>
+            <select id="defaultTemp" class="terminal-select" onchange="savePrepSettings()">
+                <option value="f">°F</option>
+                <option value="c">°C</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="settings-section">
+        <div class="settings-heading">[ BEHAVIOR ]</div>
+
+        <button class="setting-row" type="button" onclick="toggleSetting('haptics')">
+            <span>
+                <strong>HAPTIC FEEDBACK</strong>
+                <small>Short vibration on supported phones.</small>
+            </span>
+            <span id="hapticsValue" class="setting-value">ON</span>
+        </button>
+
+        <button class="setting-row" type="button" onclick="toggleSetting('rememberUnits')">
+            <span>
+                <strong>REMEMBER LAST UNITS</strong>
+                <small>Reopen tools with your last selected units.</small>
+            </span>
+            <span id="rememberUnitsValue" class="setting-value">ON</span>
+        </button>
+    </div>
+
+    <div class="settings-section danger-section">
+        <div class="settings-heading">[ LOCAL DATA ]</div>
+
+        <button class="terminal-danger" type="button" onclick="resetPrepSettings()">
+            &gt; RESET LOCAL SETTINGS
+        </button>
+
+        <div class="settings-footnote">
+            No account. No cloud profile. Settings stay on this device.
+        </div>
+    </div>
+
+    <div class="build-footer">
+        <span>PREP//MATH</span>
+        <span>BUILD 0.22</span>
+        <span>OFFLINE READY</span>
+    </div>
 </div>
-
-<div></div>
-
-</header>
-
-
-<div class="portion-tabs">
-
-<button
-    id="portionNeedTab"
-    class="portion-tab active"
-    onclick="setPortionMode('need')"
->
-    NEED TOTAL
-</button>
-
-<button
-    id="portionHaveTab"
-    class="portion-tab"
-    onclick="setPortionMode('have')"
->
-    HAVE TOTAL
-</button>
-
-</div>
-
-
-<div
-    id="portionNeedMode"
-    class="portion-mode active"
->
-
-<div class="field-label">
-    PORTIONS NEEDED
-</div>
-
-<input
-    id="portionCount"
-    class="tool-input"
-    type="number"
-    inputmode="numeric"
-    value="165"
-    oninput="runPortionNeed()"
->
-
-
-<div class="field-label">
-    PORTION SIZE
-</div>
-
-<div class="portion-row">
-
-<input
-    id="portionNeedSize"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="6"
-    oninput="runPortionNeed()"
->
-
-<select
-    id="portionNeedUnit"
-    class="tool-select"
-    onchange="runPortionNeed()"
->
-
-<option value="oz">oz</option>
-<option value="lb">lb</option>
-<option value="g">g</option>
-<option value="kg">kg</option>
-
-</select>
-
-</div>
-
-
-<div class="portion-output">
-
-<div class="portion-output-label">
-    TOTAL PRODUCT
-</div>
-
-<div
-    id="portionNeedPrimary"
-    class="portion-primary"
-></div>
-
-<div
-    id="portionNeedMixed"
-    class="portion-secondary"
-></div>
-
-<div
-    id="portionNeedApprox"
-    class="portion-approx"
-></div>
-
-</div>
-
-</div>
-
-
-<div
-    id="portionHaveMode"
-    class="portion-mode"
->
-
-<div class="field-label">
-    TOTAL PRODUCT
-</div>
-
-<div class="portion-row">
-
-<input
-    id="haveProduct"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="18"
-    oninput="runPortionHave()"
->
-
-<select
-    id="haveProductUnit"
-    class="tool-select"
-    onchange="runPortionHave()"
->
-
-<option value="lb">lb</option>
-<option value="oz">oz</option>
-<option value="g">g</option>
-<option value="kg">kg</option>
-
-</select>
-
-</div>
-
-
-<div class="field-label">
-    PORTION SIZE
-</div>
-
-<div class="portion-row">
-
-<input
-    id="havePortionSize"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="5"
-    oninput="runPortionHave()"
->
-
-<select
-    id="havePortionUnit"
-    class="tool-select"
-    onchange="runPortionHave()"
->
-
-<option value="oz">oz</option>
-<option value="lb">lb</option>
-<option value="g">g</option>
-<option value="kg">kg</option>
-
-</select>
-
-</div>
-
-
-<div class="portion-output">
-
-<div class="portion-output-label">
-    FULL PORTIONS
-</div>
-
-<div
-    id="haveFullPortions"
-    class="portion-primary"
-></div>
-
-<div
-    id="haveExactYield"
-    class="portion-secondary"
-></div>
-
-<div
-    id="haveLeftover"
-    class="portion-approx"
-></div>
-
-</div>
-
-</div>
-
-</div>
-
 </section>
-
-
-<!-- BATCH -->
-
-<section id="batchPage" class="page">
-
-<div class="page-inner">
-
-<header class="page-header">
-
-<button
-    class="back-button"
-    onclick="closePage('batchPage')"
->
-    ←
-</button>
-
-<div class="page-title purple-text">
-    BATCH
-</div>
-
-<div></div>
-
-</header>
-
-
-<div class="batch-tabs">
-
-<button
-    id="batchPortionTab"
-    class="batch-tab active"
-    onclick="setBatchMode('portions')"
->
-    BY PORTIONS
-</button>
-
-<button
-    id="batchWeightTab"
-    class="batch-tab"
-    onclick="setBatchMode('weight')"
->
-    BY WEIGHT
-</button>
-
-</div>
-
-
-<div
-    id="batchPortionsMode"
-    class="batch-mode active"
->
-
-<div class="field-label">
-    PORTIONS NEEDED
-</div>
-
-<input
-    id="batchNeededPortions"
-    class="tool-input"
-    type="number"
-    inputmode="numeric"
-    value="175"
-    oninput="runBatchPortions()"
->
-
-
-<div class="field-label">
-    BUFFER %
-</div>
-
-<input
-    id="batchBuffer"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="5"
-    oninput="runBatchPortions()"
->
-
-
-<div class="field-label">
-    PORTIONS PER BATCH
-</div>
-
-<input
-    id="batchPortionsPerBatch"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="40"
-    oninput="runBatchPortions()"
->
-
-
-<div class="field-label">
-    PORTIONS PER PAN
-</div>
-
-<input
-    id="batchPortionsPerPan"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="20"
-    oninput="runBatchPortions()"
->
-
-
-<div class="batch-output">
-
-<div class="batch-output-label">
-    FULL BATCHES
-</div>
-
-<div
-    id="batchPortionBatches"
-    class="batch-primary"
-></div>
-
-<div
-    id="batchPortionActual"
-    class="batch-secondary"
-></div>
-
-<div
-    id="batchPortionPans"
-    class="batch-note"
-></div>
-
-</div>
-
-
-<div
-    id="batchPortionSummary"
-    class="batch-summary"
-></div>
-
-</div>
-
-
-<div
-    id="batchWeightMode"
-    class="batch-mode"
->
-
-<div class="field-label">
-    TOTAL PRODUCT NEEDED
-</div>
-
-<div class="batch-row">
-
-<input
-    id="batchWeightNeeded"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="50"
-    oninput="runBatchWeight()"
->
-
-<select
-    id="batchWeightNeededUnit"
-    class="tool-select"
-    onchange="runBatchWeight()"
->
-
-<option value="lb">lb</option>
-<option value="oz">oz</option>
-<option value="kg">kg</option>
-<option value="g">g</option>
-
-</select>
-
-</div>
-
-
-<div class="field-label">
-    YIELD PER BATCH
-</div>
-
-<div class="batch-row">
-
-<input
-    id="batchWeightPerBatch"
-    class="tool-input"
-    type="number"
-    inputmode="decimal"
-    value="12"
-    oninput="runBatchWeight()"
->
-
-<select
-    id="batchWeightPerBatchUnit"
-    class="tool-select"
-    onchange="runBatchWeight()"
->
-
-<option value="lb">lb</option>
-<option value="oz">oz</option>
-<option value="kg">kg</option>
-<option value="g">g</option>
-
-</select>
-
-</div>
-
-
-<div class="batch-output">
-
-<div class="batch-output-label">
-    FULL BATCHES
-</div>
-
-<div
-    id="batchWeightBatches"
-    class="batch-primary"
-></div>
-
-<div
-    id="batchWeightActual"
-    class="batch-secondary"
-></div>
-
-<div
-    id="batchWeightOverage"
-    class="batch-note"
-></div>
-
-</div>
-
-
-<div
-    id="batchWeightSummary"
-    class="batch-summary"
-></div>
-
-</div>
-
-
-<div class="pan-reference">
-
-<div class="pan-title">
-    HOTEL PAN QUICK REFERENCE
-</div>
-
-
-<div class="pan-card">
-
-<div class="pan-name">
-    FULL PAN
-</div>
-
-<div class="pan-detail">
-    12 × 20 in footprint.
-    Common production and service pan.
-</div>
-
-</div>
-
-
-<div class="pan-card">
-
-<div class="pan-name">
-    HALF PAN
-</div>
-
-<div class="pan-detail">
-    Roughly half the footprint of a full pan.
-    Two fit in one full-pan space.
-</div>
-
-</div>
-
-
-<div class="pan-card">
-
-<div class="pan-name">
-    THIRD PAN
-</div>
-
-<div class="pan-detail">
-    Three fit across a full-pan space.
-    Common for line and prep use.
-</div>
-
-</div>
-
-
-<div class="pan-card">
-
-<div class="pan-name">
-    SIXTH PAN
-</div>
-
-<div class="pan-detail">
-    Six fit in a full-pan footprint.
-    Useful for smaller mise en place.
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ABOUT -->
-
-<section id="aboutPage" class="page">
-
-<div class="page-inner">
-
-<header class="page-header">
-
-<button
-    class="back-button"
-    onclick="closePage('aboutPage')"
->
-    ←
-</button>
-
-<div class="page-title yellow-text">
-    ABOUT
-</div>
-
-<div></div>
-
-</header>
-
-
-<div class="page-body">
-
-<h2>
-    PREP<span class="yellow-text">//</span>MATH
-</h2>
-
-<p>
-    A fast kitchen calculator built for
-    working cooks, bakers and chefs.
-</p>
-
-
-<div class="info-box">
-
-<strong>
-    No ads. No account.
-</strong>
-
-<p>
-    The calculator stays between
-    you and the math.
-</p>
-
-</div>
-
-
-<div class="info-box">
-
-<strong>
-    Offline first.
-</strong>
-
-<p>
-    If the internet disappears during
-    service, PREP//MATH shouldn't notice.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- TIP -->
-
-<section id="tipPage" class="page">
-
-<div class="page-inner">
-
-<header class="page-header">
-
-<button
-    class="back-button"
-    onclick="closePage('tipPage')"
->
-    ←
-</button>
-
-<div class="page-title yellow-text">
-    ☕ TIP JAR
-</div>
-
-<div></div>
-
-</header>
-
-
-<div class="page-body">
-
-<h2>
-    PrepMath is free. Always.
-</h2>
-
-<p>
-    No ads. No account. No tracking.
-</p>
-
-<p>
-    If PREP//MATH saves you time in the
-    kitchen and you want to help keep it
-    going, you can leave a tip.
-</p>
-
-
-<div class="tip-options">
-
-<div class="tip">
-    $2 · COFFEE
-</div>
-
-<div class="tip">
-    $5 · SHIFT MEAL
-</div>
-
-<div class="tip">
-    $10 · BUY THE COOK LUNCH
-</div>
-
-</div>
-
-
-<p class="small">
-    Totally optional. Payment isn't wired
-    up in this development build.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- SETTINGS -->
-
-<section id="settingsPage" class="page">
-
-<div class="page-inner">
-
-<header class="page-header">
-
-<button
-    class="back-button"
-    onclick="closePage('settingsPage')"
->
-    ←
-</button>
-
-<div class="page-title yellow-text">
-    SETTINGS
-</div>
-
-<div></div>
-
-</header>
-
-
-<div class="page-body">
-
-<div class="info-box">
-
-<strong>
-    PREP//MATH 0.13
-</strong>
-
-<p>
-    Core calculator accuracy pass.
-</p>
-
-</div>
-
-
-<div class="info-box">
-
-<strong>
-    Offline Mode
-</strong>
-
-<p>
-    Installed app and calculator engine
-    operate without an internet connection.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
 <script>
+function openTool(tool){openPage(tool+"Page")}function openPage(id){const page=document.getElementById(id);if(!page)return;page.classList.add("active");document.body.style.overflow="hidden"}function closePage(id){const page=document.getElementById(id);if(!page)return;page.classList.remove("active");document.body.style.overflow="hidden"}
+const weightUnits={lb:{label:"lb",name:"pounds",grams:453.59237},oz:{label:"oz",name:"ounces",grams:28.349523125},kg:{label:"kg",name:"kilograms",grams:1000},g:{label:"g",name:"grams",grams:1}};const volumeUnits={gal:{label:"gal",name:"gallons",ml:3785.411784},qt:{label:"qt",name:"quarts",ml:946.352946},pt:{label:"pt",name:"pints",ml:473.176473},cup:{label:"cup",name:"cups",ml:236.5882365},floz:{label:"fl oz",name:"fluid ounces",ml:29.5735295625},tbsp:{label:"tbsp",name:"tablespoons",ml:14.78676478125},tsp:{label:"tsp",name:"teaspoons",ml:4.92892159375},l:{label:"L",name:"liters",ml:1000},ml:{label:"mL",name:"milliliters",ml:1}};const tempUnits={f:{label:"°F",name:"Fahrenheit"},c:{label:"°C",name:"Celsius"}};
+let convertType="weight";function setConvertType(type){convertType=type;["tabWeight","tabVolume","tabTemp"].forEach(id=>document.getElementById(id).classList.remove("active"));if(type==="weight")document.getElementById("tabWeight").classList.add("active");if(type==="volume")document.getElementById("tabVolume").classList.add("active");if(type==="temperature")document.getElementById("tabTemp").classList.add("active");loadConvertUnits()}function loadConvertUnits(){const from=document.getElementById("convertFromUnit"),to=document.getElementById("convertToUnit");from.innerHTML="";to.innerHTML="";const units=convertType==="weight"?weightUnits:convertType==="volume"?volumeUnits:tempUnits;Object.keys(units).forEach(key=>{from.add(new Option(units[key].label,key));to.add(new Option(units[key].label,key))});if(convertType==="weight"){from.value="lb";to.value="oz"}if(convertType==="volume"){from.value="qt";to.value="cup"}if(convertType==="temperature"){from.value="f";to.value="c"}runConversion()}function runConversion(){const amount=Number(document.getElementById("convertFromAmount").value),from=document.getElementById("convertFromUnit").value,to=document.getElementById("convertToUnit").value;let result=0;if(convertType==="weight")result=amount*weightUnits[from].grams/weightUnits[to].grams;if(convertType==="volume")result=amount*volumeUnits[from].ml/volumeUnits[to].ml;if(convertType==="temperature"){if(from===to)result=amount;else if(from==="f"&&to==="c")result=(amount-32)*5/9;else result=amount*9/5+32}const units=convertType==="weight"?weightUnits:convertType==="volume"?volumeUnits:tempUnits;document.getElementById("convertToAmount").value=formatNumber(result);document.getElementById("convertBigResult").textContent=convertType==="temperature"?(Math.round(result*10)/10).toFixed(1):formatNumber(result);document.getElementById("convertResultUnit").textContent=units[to].name;document.getElementById("kitchenFormat").textContent=kitchenFormat(result,to,convertType);document.getElementById("conversionReference").textContent=referenceLine(convertType,from,to)}function swapConversion(){const from=document.getElementById("convertFromUnit"),to=document.getElementById("convertToUnit"),old=from.value;from.value=to.value;to.value=old;const previousResult=document.getElementById("convertToAmount").value;if(previousResult!=="")document.getElementById("convertFromAmount").value=previousResult;runConversion()}
+let currentScaleFactor=1;function runScale(){const original=Number(document.getElementById("scaleOriginalYield").value),needed=Number(document.getElementById("scaleNeededYield").value);if(original<=0||needed<=0){currentScaleFactor=0;document.getElementById("scaleFactor").textContent="× —";document.getElementById("scalePercent").textContent="—";document.getElementById("quickResult").value="";document.getElementById("scaleKitchenFormat").textContent="";return}currentScaleFactor=needed/original;document.getElementById("scaleFactor").textContent="× "+formatNumber(currentScaleFactor);document.getElementById("scalePercent").textContent="("+formatNumber(currentScaleFactor*100)+"%)";runQuickScale()}function runQuickScale(){const amount=Number(document.getElementById("quickAmount").value),unit=document.getElementById("quickUnit").value,result=amount*currentScaleFactor,outputUnit=document.getElementById("quickResultUnit");outputUnit.innerHTML="";outputUnit.add(new Option(unitLabel(unit),unit));document.getElementById("quickResult").value=currentScaleFactor>0?formatNumber(result):"";document.getElementById("scaleKitchenFormat").textContent=currentScaleFactor>0?scaleKitchenFormat(result,unit):""}
+function setPortionMode(mode){document.getElementById("portionNeedMode").classList.remove("active");document.getElementById("portionHaveMode").classList.remove("active");document.getElementById("portionNeedTab").classList.remove("active");document.getElementById("portionHaveTab").classList.remove("active");if(mode==="need"){document.getElementById("portionNeedMode").classList.add("active");document.getElementById("portionNeedTab").classList.add("active")}else{document.getElementById("portionHaveMode").classList.add("active");document.getElementById("portionHaveTab").classList.add("active")}}function runPortionNeed(){const count=Number(document.getElementById("portionCount").value),size=Number(document.getElementById("portionNeedSize").value),unit=document.getElementById("portionNeedUnit").value;if(count<=0||size<=0)return;const totalGrams=count*size*weightUnits[unit].grams,totalOunces=totalGrams/weightUnits.oz.grams,totalPounds=totalGrams/weightUnits.lb.grams;document.getElementById("portionNeedPrimary").textContent=formatNumber(totalOunces)+" oz";document.getElementById("portionNeedMixed").textContent=formatPoundsOunces(totalGrams);document.getElementById("portionNeedApprox").textContent="≈ "+totalPounds.toFixed(2)+" lb"}function runPortionHave(){const product=Number(document.getElementById("haveProduct").value),productUnit=document.getElementById("haveProductUnit").value,portion=Number(document.getElementById("havePortionSize").value),portionUnit=document.getElementById("havePortionUnit").value;if(product<=0||portion<=0)return;const totalGrams=product*weightUnits[productUnit].grams,portionGrams=portion*weightUnits[portionUnit].grams,exact=totalGrams/portionGrams,full=Math.floor(exact),leftover=totalGrams-full*portionGrams;document.getElementById("haveFullPortions").textContent=String(full);document.getElementById("haveExactYield").textContent=formatNumber(exact)+" exact";document.getElementById("haveLeftover").textContent=formatSmartWeight(leftover)+" left"}
+function setBatchMode(mode){document.getElementById("batchPortionsMode").classList.remove("active");document.getElementById("batchWeightMode").classList.remove("active");document.getElementById("batchPortionTab").classList.remove("active");document.getElementById("batchWeightTab").classList.remove("active");if(mode==="portions"){document.getElementById("batchPortionsMode").classList.add("active");document.getElementById("batchPortionTab").classList.add("active")}else{document.getElementById("batchWeightMode").classList.add("active");document.getElementById("batchWeightTab").classList.add("active")}}function runBatchPortions(){const needed=Number(document.getElementById("batchNeededPortions").value),buffer=Number(document.getElementById("batchBuffer").value)||0,perBatch=Number(document.getElementById("batchPortionsPerBatch").value),perPan=Number(document.getElementById("batchPortionsPerPan").value);if(needed<=0||perBatch<=0)return;const target=Math.ceil(needed*(1+buffer/100)),exactBatches=target/perBatch,fullBatches=Math.ceil(exactBatches),actualProduction=fullBatches*perBatch,pans=perPan>0?Math.ceil(actualProduction/perPan):0;document.getElementById("batchPortionBatches").textContent=String(fullBatches);document.getElementById("batchPortionActual").textContent=actualProduction+" portions";document.getElementById("batchPortionPans").textContent=pans>0?pans+" pans / containers":"";document.getElementById("batchPortionSummary").innerHTML=`<div class="summary-row"><div class="summary-key">TARGET</div><div class="summary-value">${target} portions</div></div><div class="summary-row"><div class="summary-key">EXACT BATCHES</div><div class="summary-value">${formatNumber(exactBatches)}</div></div><div class="summary-row"><div class="summary-key">OVERAGE</div><div class="summary-value">${actualProduction-target} portions</div></div>`}function runBatchWeight(){const needed=Number(document.getElementById("batchWeightNeeded").value),neededUnit=document.getElementById("batchWeightNeededUnit").value,perBatch=Number(document.getElementById("batchWeightPerBatch").value),perBatchUnit=document.getElementById("batchWeightPerBatchUnit").value;if(needed<=0||perBatch<=0)return;const neededGrams=needed*weightUnits[neededUnit].grams,perBatchGrams=perBatch*weightUnits[perBatchUnit].grams,exactBatches=neededGrams/perBatchGrams,fullBatches=Math.ceil(exactBatches),actualGrams=fullBatches*perBatchGrams,overageGrams=actualGrams-neededGrams,actualInSelectedUnit=actualGrams/weightUnits[neededUnit].grams,overageInSelectedUnit=overageGrams/weightUnits[neededUnit].grams;document.getElementById("batchWeightBatches").textContent=String(fullBatches);document.getElementById("batchWeightActual").textContent=formatNumber(actualInSelectedUnit)+" "+neededUnit;document.getElementById("batchWeightOverage").textContent=formatNumber(overageInSelectedUnit)+" "+neededUnit+" above target";document.getElementById("batchWeightSummary").innerHTML=`<div class="summary-row"><div class="summary-key">EXACT BATCHES</div><div class="summary-value">${formatNumber(exactBatches)}</div></div><div class="summary-row"><div class="summary-key">TARGET</div><div class="summary-value">${formatNumber(needed)} ${neededUnit}</div></div><div class="summary-row"><div class="summary-key">ACTUAL</div><div class="summary-value">${formatNumber(actualInSelectedUnit)} ${neededUnit}</div></div><div class="summary-row"><div class="summary-key">OVERAGE</div><div class="summary-value">${formatNumber(overageInSelectedUnit)} ${neededUnit}</div></div>`}
+function kitchenFormat(result,unit,type){if(type==="weight")return formatPoundsOunces(result*weightUnits[unit].grams);if(type==="volume"){let ml=result*volumeUnits[unit].ml;if(ml>=volumeUnits.gal.ml){const gal=Math.floor(ml/volumeUnits.gal.ml);ml-=gal*volumeUnits.gal.ml;const qt=ml/volumeUnits.qt.ml;return gal+" gal "+formatNumber(qt)+" qt"}if(ml>=volumeUnits.qt.ml){const qt=Math.floor(ml/volumeUnits.qt.ml);ml-=qt*volumeUnits.qt.ml;const cups=ml/volumeUnits.cup.ml;return qt+" qt "+formatFraction(cups)+" cups"}if(ml>=volumeUnits.cup.ml)return formatFraction(ml/volumeUnits.cup.ml)+" cups";if(ml>=volumeUnits.tbsp.ml)return formatFraction(ml/volumeUnits.tbsp.ml)+" tbsp";return formatNumber(ml/volumeUnits.tsp.ml)+" tsp"}return Math.round(result)+(unit==="f"?"°F":"°C")}function scaleKitchenFormat(value,unit){if(unit==="lb")return formatPoundsOunces(value*weightUnits.lb.grams);if(unit==="oz")return formatPoundsOunces(value*weightUnits.oz.grams);if(unit==="cup"||unit==="tbsp"||unit==="tsp")return formatFraction(value)+" "+unitLabel(unit);return formatNumber(value)+" "+unitLabel(unit)}function formatPoundsOunces(grams){if(grams<=.000001)return"0 g";const totalOunces=grams/weightUnits.oz.grams;if(totalOunces<1)return formatNumber(grams)+" g";if(totalOunces<16)return formatNumber(totalOunces)+" oz";const pounds=Math.floor(totalOunces/16),ounces=totalOunces-pounds*16;if(ounces<.0001)return pounds+" lb";return pounds+" lb "+formatNumber(ounces)+" oz"}function formatSmartWeight(grams){if(grams<=.000001)return"0 g";if(grams>=weightUnits.lb.grams)return formatPoundsOunces(grams);if(grams>=weightUnits.oz.grams)return formatNumber(grams/weightUnits.oz.grams)+" oz";return formatNumber(grams)+" g"}function referenceLine(type,from,to){if(type==="weight"&&from==="lb"&&to==="oz")return"1 lb = 16 oz";if(type==="weight"&&from==="oz"&&to==="lb")return"16 oz = 1 lb";if(type==="weight"&&from==="kg"&&to==="g")return"1 kg = 1000 g";if(type==="weight"&&from==="g"&&to==="kg")return"1000 g = 1 kg";if(type==="volume"&&from==="qt"&&to==="cup")return"1 qt = 4 cups";if(type==="volume"&&from==="gal"&&to==="qt")return"1 gal = 4 qt";if(type==="volume"&&from==="cup"&&to==="floz")return"1 cup = 8 fl oz";if(type==="volume"&&from==="tbsp"&&to==="tsp")return"1 tbsp = 3 tsp";if(type==="temperature")return"Kitchen temperature conversion";return""}function unitLabel(unit){const labels={lb:"lb",oz:"oz",kg:"kg",g:"g",gal:"gal",qt:"qt",pt:"pt",cup:"cups",floz:"fl oz",tbsp:"tbsp",tsp:"tsp",each:"each"};return labels[unit]||unit}function formatNumber(value){if(!Number.isFinite(value))return"—";if(Math.abs(value-Math.round(value))<.000001)return String(Math.round(value));return value.toFixed(4).replace(/0+$/,"").replace(/\.$/,"")}function formatFraction(value){const whole=Math.floor(value),decimal=value-whole,fractions=[[0,""],[.125,"1/8"],[.25,"1/4"],[.333333,"1/3"],[.375,"3/8"],[.5,"1/2"],[.625,"5/8"],[.666667,"2/3"],[.75,"3/4"],[.875,"7/8"],[1,""]];let closest=fractions[0],difference=Math.abs(decimal-closest[0]);fractions.forEach(fraction=>{const current=Math.abs(decimal-fraction[0]);if(current<difference){closest=fraction;difference=current}});if(closest[0]===1)return String(whole+1);if(whole===0&&closest[1])return closest[1];if(closest[1]==="")return String(whole);return whole+" "+closest[1]}
+loadConvertUnits();runScale();runPortionNeed();runPortionHave();runBatchPortions();runBatchWeight();if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(error){console.error("PREP//MATH service worker failed:",error)})})}
 
-/* =========================
-   NAVIGATION
-========================= */
+/* =========================================================
+   PREP//MATH LOCAL SETTINGS — 0.18
+   ========================================================= */
 
-function openTool(tool) {
-    openPage(
-        tool + "Page"
-    );
-}
+const PREP_SETTINGS_KEY = "prepmath-settings-v1";
 
-
-function openPage(id) {
-
-    const page =
-        document.getElementById(id);
-
-
-    if (!page) {
-        return;
-    }
-
-
-    page.classList.add(
-        "active"
-    );
-
-
-    document.body.style.overflow =
-        "hidden";
-}
-
-
-function closePage(id) {
-
-    const page =
-        document.getElementById(id);
-
-
-    if (!page) {
-        return;
-    }
-
-
-    page.classList.remove(
-        "active"
-    );
-
-
-    document.body.style.overflow =
-        "";
-}
-
-
-/* =========================
-   UNIT DATA
-========================= */
-
-const weightUnits = {
-
-    lb: {
-        label: "lb",
-        name: "pounds",
-        grams: 453.59237
-    },
-
-    oz: {
-        label: "oz",
-        name: "ounces",
-        grams: 28.349523125
-    },
-
-    kg: {
-        label: "kg",
-        name: "kilograms",
-        grams: 1000
-    },
-
-    g: {
-        label: "g",
-        name: "grams",
-        grams: 1
-    }
-
+const prepSettingsDefaults = {
+    keepAwake: false,
+    haptics: true,
+    rememberUnits: true,
+    defaultWeight: "lb",
+    defaultVolume: "qt",
+    defaultTemp: "f"
 };
 
+let prepSettings = loadPrepSettings();
+let prepWakeLock = null;
 
-const volumeUnits = {
-
-    gal: {
-        label: "gal",
-        name: "gallons",
-        ml: 3785.411784
-    },
-
-    qt: {
-        label: "qt",
-        name: "quarts",
-        ml: 946.352946
-    },
-
-    pt: {
-        label: "pt",
-        name: "pints",
-        ml: 473.176473
-    },
-
-    cup: {
-        label: "cup",
-        name: "cups",
-        ml: 236.5882365
-    },
-
-    floz: {
-        label: "fl oz",
-        name: "fluid ounces",
-        ml: 29.5735295625
-    },
-
-    tbsp: {
-        label: "tbsp",
-        name: "tablespoons",
-        ml: 14.78676478125
-    },
-
-    tsp: {
-        label: "tsp",
-        name: "teaspoons",
-        ml: 4.92892159375
-    },
-
-    l: {
-        label: "L",
-        name: "liters",
-        ml: 1000
-    },
-
-    ml: {
-        label: "mL",
-        name: "milliliters",
-        ml: 1
-    }
-
-};
-
-
-const tempUnits = {
-
-    f: {
-        label: "°F",
-        name: "Fahrenheit"
-    },
-
-    c: {
-        label: "°C",
-        name: "Celsius"
-    }
-
-};
-
-
-/* =========================
-   CONVERT
-========================= */
-
-let convertType =
-    "weight";
-
-
-function setConvertType(type) {
-
-    convertType =
-        type;
-
-
-    document.querySelectorAll(
-        ".convert-tab"
-    ).forEach(tab => {
-
-        tab.classList.remove(
-            "active"
+function loadPrepSettings() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(PREP_SETTINGS_KEY) || "{}"
         );
-    });
 
-
-    if (type === "weight") {
-        document.getElementById(
-            "tabWeight"
-        ).classList.add("active");
+        return {
+            ...prepSettingsDefaults,
+            ...saved
+        };
+    } catch (error) {
+        return { ...prepSettingsDefaults };
     }
-
-
-    if (type === "volume") {
-        document.getElementById(
-            "tabVolume"
-        ).classList.add("active");
-    }
-
-
-    if (type === "temperature") {
-        document.getElementById(
-            "tabTemp"
-        ).classList.add("active");
-    }
-
-
-    loadConvertUnits();
 }
 
+function savePrepSettings() {
+    const weight = document.getElementById("defaultWeight");
+    const volume = document.getElementById("defaultVolume");
+    const temp = document.getElementById("defaultTemp");
 
-function loadConvertUnits() {
+    if (weight) prepSettings.defaultWeight = weight.value;
+    if (volume) prepSettings.defaultVolume = volume.value;
+    if (temp) prepSettings.defaultTemp = temp.value;
 
-    const from =
-        document.getElementById(
-            "convertFromUnit"
-        );
+    localStorage.setItem(
+        PREP_SETTINGS_KEY,
+        JSON.stringify(prepSettings)
+    );
 
-
-    const to =
-        document.getElementById(
-            "convertToUnit"
-        );
-
-
-    from.innerHTML = "";
-    to.innerHTML = "";
-
-
-    let units;
-
-
-    if (convertType === "weight") {
-
-        units =
-            weightUnits;
-
-    } else if (
-        convertType === "volume"
-    ) {
-
-        units =
-            volumeUnits;
-
-    } else {
-
-        units =
-            tempUnits;
-    }
-
-
-    Object.keys(units)
-        .forEach(key => {
-
-            from.add(
-                new Option(
-                    units[key].label,
-                    key
-                )
-            );
-
-
-            to.add(
-                new Option(
-                    units[key].label,
-                    key
-                )
-            );
-        });
-
-
-    if (convertType === "weight") {
-
-        from.value = "lb";
-        to.value = "oz";
-    }
-
-
-    if (convertType === "volume") {
-
-        from.value = "qt";
-        to.value = "cup";
-    }
-
-
-    if (convertType === "temperature") {
-
-        from.value = "f";
-        to.value = "c";
-    }
-
-
-    runConversion();
+    renderPrepSettings();
 }
 
+function renderPrepSettings() {
+    const keep = document.getElementById("keepAwakeValue");
+    const haptics = document.getElementById("hapticsValue");
+    const remember = document.getElementById("rememberUnitsValue");
 
-function runConversion() {
-
-    const amount =
-        Number(
-            document.getElementById(
-                "convertFromAmount"
-            ).value
-        );
-
-
-    const from =
-        document.getElementById(
-            "convertFromUnit"
-        ).value;
-
-
-    const to =
-        document.getElementById(
-            "convertToUnit"
-        ).value;
-
-
-    let result =
-        0;
-
-
-    if (convertType === "weight") {
-
-        result =
-            amount *
-            weightUnits[from].grams /
-            weightUnits[to].grams;
+    if (keep) {
+        keep.textContent = prepSettings.keepAwake ? "ON" : "OFF";
+        keep.classList.toggle("on", prepSettings.keepAwake);
     }
 
-
-    if (convertType === "volume") {
-
-        result =
-            amount *
-            volumeUnits[from].ml /
-            volumeUnits[to].ml;
+    if (haptics) {
+        haptics.textContent = prepSettings.haptics ? "ON" : "OFF";
+        haptics.classList.toggle("on", prepSettings.haptics);
     }
 
-
-    if (convertType === "temperature") {
-
-        if (from === to) {
-
-            result =
-                amount;
-
-        } else if (
-            from === "f" &&
-            to === "c"
-        ) {
-
-            result =
-                (amount - 32) *
-                5 / 9;
-
-        } else {
-
-            result =
-                amount *
-                9 / 5 +
-                32;
-        }
+    if (remember) {
+        remember.textContent = prepSettings.rememberUnits ? "ON" : "OFF";
+        remember.classList.toggle("on", prepSettings.rememberUnits);
     }
 
+    const weight = document.getElementById("defaultWeight");
+    const volume = document.getElementById("defaultVolume");
+    const temp = document.getElementById("defaultTemp");
 
-    const units =
-        convertType === "weight"
-        ? weightUnits
-        : convertType === "volume"
-        ? volumeUnits
-        : tempUnits;
-
-
-    document.getElementById(
-        "convertFromName"
-    ).textContent =
-        units[from].name;
-
-
-    document.getElementById(
-        "convertToName"
-    ).textContent =
-        units[to].name;
-
-
-    document.getElementById(
-        "convertToAmount"
-    ).value =
-        formatNumber(result);
-
-
-    document.getElementById(
-        "convertBigResult"
-    ).textContent =
-        convertType === "temperature"
-        ? (
-            Math.round(
-                result * 10
-            ) / 10
-        ).toFixed(1)
-        : formatNumber(result);
-
-
-    document.getElementById(
-        "convertResultUnit"
-    ).textContent =
-        units[to].name;
-
-
-    document.getElementById(
-        "kitchenFormat"
-    ).textContent =
-        kitchenFormat(
-            result,
-            to,
-            convertType
-        );
-
-
-    document.getElementById(
-        "conversionReference"
-    ).textContent =
-        referenceLine(
-            convertType,
-            from,
-            to
-        );
+    if (weight) weight.value = prepSettings.defaultWeight;
+    if (volume) volume.value = prepSettings.defaultVolume;
+    if (temp) temp.value = prepSettings.defaultTemp;
 }
 
-
-function swapConversion() {
-
-    const from =
-        document.getElementById(
-            "convertFromUnit"
-        );
-
-
-    const to =
-        document.getElementById(
-            "convertToUnit"
-        );
-
-
-    const old =
-        from.value;
-
-
-    from.value =
-        to.value;
-
-
-    to.value =
-        old;
-
-
-    const previousResult =
-        document.getElementById(
-            "convertToAmount"
-        ).value;
-
-
-    if (previousResult !== "") {
-
-        document.getElementById(
-            "convertFromAmount"
-        ).value =
-            previousResult;
-    }
-
-
-    runConversion();
-}
-
-
-/* =========================
-   SCALE
-========================= */
-
-let currentScaleFactor =
-    1;
-
-
-function runScale() {
-
-    const original =
-        Number(
-            document.getElementById(
-                "scaleOriginalYield"
-            ).value
-        );
-
-
-    const needed =
-        Number(
-            document.getElementById(
-                "scaleNeededYield"
-            ).value
-        );
-
-
-    if (
-        original <= 0 ||
-        needed <= 0
-    ) {
-
-        currentScaleFactor =
-            0;
-
-
-        document.getElementById(
-            "scaleFactor"
-        ).textContent =
-            "× —";
-
-
-        document.getElementById(
-            "scalePercent"
-        ).textContent =
-            "—";
-
-
-        document.getElementById(
-            "quickFactor"
-        ).value =
-            "";
-
-
-        document.getElementById(
-            "quickResult"
-        ).value =
-            "";
-
-
-        document.getElementById(
-            "scaleKitchenFormat"
-        ).textContent =
-            "";
-
-
+async function setWakeLock(enabled) {
+    if (!("wakeLock" in navigator)) {
         return;
     }
 
-
-    currentScaleFactor =
-        needed /
-        original;
-
-
-    document.getElementById(
-        "scaleFactor"
-    ).textContent =
-        "× " +
-        formatNumber(
-            currentScaleFactor
-        );
-
-
-    document.getElementById(
-        "scalePercent"
-    ).textContent =
-        "(" +
-        formatNumber(
-            currentScaleFactor *
-            100
-        ) +
-        "%)";
-
-
-    document.getElementById(
-        "quickFactor"
-    ).value =
-        formatNumber(
-            currentScaleFactor
-        );
-
-
-    runQuickScale();
-}
-
-
-function runQuickScale() {
-
-    const amount =
-        Number(
-            document.getElementById(
-                "quickAmount"
-            ).value
-        );
-
-
-    const unit =
-        document.getElementById(
-            "quickUnit"
-        ).value;
-
-
-    const result =
-        amount *
-        currentScaleFactor;
-
-
-    const outputUnit =
-        document.getElementById(
-            "quickResultUnit"
-        );
-
-
-    outputUnit.innerHTML =
-        "";
-
-
-    outputUnit.add(
-        new Option(
-            unitLabel(unit),
-            unit
-        )
-    );
-
-
-    document.getElementById(
-        "quickResult"
-    ).value =
-        currentScaleFactor > 0
-        ? formatNumber(result)
-        : "";
-
-
-    document.getElementById(
-        "scaleKitchenFormat"
-    ).textContent =
-        currentScaleFactor > 0
-        ? scaleKitchenFormat(
-            result,
-            unit
-        )
-        : "";
-}
-
-
-/* =========================
-   PORTION
-========================= */
-
-function setPortionMode(mode) {
-
-    document.getElementById(
-        "portionNeedMode"
-    ).classList.remove("active");
-
-
-    document.getElementById(
-        "portionHaveMode"
-    ).classList.remove("active");
-
-
-    document.getElementById(
-        "portionNeedTab"
-    ).classList.remove("active");
-
-
-    document.getElementById(
-        "portionHaveTab"
-    ).classList.remove("active");
-
-
-    if (mode === "need") {
-
-        document.getElementById(
-            "portionNeedMode"
-        ).classList.add("active");
-
-
-        document.getElementById(
-            "portionNeedTab"
-        ).classList.add("active");
-
-    } else {
-
-        document.getElementById(
-            "portionHaveMode"
-        ).classList.add("active");
-
-
-        document.getElementById(
-            "portionHaveTab"
-        ).classList.add("active");
+    try {
+        if (enabled) {
+            if (!prepWakeLock) {
+                prepWakeLock = await navigator.wakeLock.request("screen");
+                prepWakeLock.addEventListener("release", () => {
+                    prepWakeLock = null;
+                });
+            }
+        } else if (prepWakeLock) {
+            await prepWakeLock.release();
+            prepWakeLock = null;
+        }
+    } catch (error) {
+        console.warn("Wake lock unavailable:", error);
     }
 }
 
+function toggleSetting(name) {
+    prepSettings[name] = !prepSettings[name];
 
-function runPortionNeed() {
+    localStorage.setItem(
+        PREP_SETTINGS_KEY,
+        JSON.stringify(prepSettings)
+    );
 
-    const count =
-        Number(
-            document.getElementById(
-                "portionCount"
-            ).value
-        );
+    if (name === "keepAwake") {
+        setWakeLock(prepSettings.keepAwake);
+    }
 
-
-    const size =
-        Number(
-            document.getElementById(
-                "portionNeedSize"
-            ).value
-        );
-
-
-    const unit =
-        document.getElementById(
-            "portionNeedUnit"
-        ).value;
-
+    renderPrepSettings();
 
     if (
-        count <= 0 ||
-        size <= 0
+        prepSettings.haptics &&
+        "vibrate" in navigator
     ) {
+        navigator.vibrate(18);
+    }
+}
 
+function resetPrepSettings() {
+    prepSettings = { ...prepSettingsDefaults };
+
+    localStorage.setItem(
+        PREP_SETTINGS_KEY,
+        JSON.stringify(prepSettings)
+    );
+
+    setWakeLock(false);
+    renderPrepSettings();
+
+    alert("PREP//MATH local settings reset.");
+}
+
+/* Lightweight haptic click feedback. */
+document.addEventListener("click", event => {
+    if (
+        !prepSettings.haptics ||
+        !("vibrate" in navigator)
+    ) {
         return;
     }
 
-
-    const totalGrams =
-        count *
-        size *
-        weightUnits[unit].grams;
-
-
-    const totalOunces =
-        totalGrams /
-        weightUnits.oz.grams;
-
-
-    const totalPounds =
-        totalGrams /
-        weightUnits.lb.grams;
-
-
-    document.getElementById(
-        "portionNeedPrimary"
-    ).textContent =
-        formatNumber(
-            totalOunces
-        ) +
-        " oz";
-
-
-    document.getElementById(
-        "portionNeedMixed"
-    ).textContent =
-        formatPoundsOunces(
-            totalGrams
-        );
-
-
-    document.getElementById(
-        "portionNeedApprox"
-    ).textContent =
-        "≈ " +
-        totalPounds.toFixed(2) +
-        " lb";
-}
-
-
-function runPortionHave() {
-
-    const product =
-        Number(
-            document.getElementById(
-                "haveProduct"
-            ).value
-        );
-
-
-    const productUnit =
-        document.getElementById(
-            "haveProductUnit"
-        ).value;
-
-
-    const portion =
-        Number(
-            document.getElementById(
-                "havePortionSize"
-            ).value
-        );
-
-
-    const portionUnit =
-        document.getElementById(
-            "havePortionUnit"
-        ).value;
-
-
     if (
-        product <= 0 ||
-        portion <= 0
+        event.target.closest(
+            "button, .tool-card, select"
+        )
     ) {
+        navigator.vibrate(10);
+    }
+});
 
+/* Remember the last conversion unit choices locally. */
+document.addEventListener("change", event => {
+    if (
+        !prepSettings.rememberUnits ||
+        event.target.tagName !== "SELECT"
+    ) {
         return;
     }
 
-
-    const totalGrams =
-        product *
-        weightUnits[
-            productUnit
-        ].grams;
-
-
-    const portionGrams =
-        portion *
-        weightUnits[
-            portionUnit
-        ].grams;
-
-
-    const exact =
-        totalGrams /
-        portionGrams;
-
-
-    const full =
-        Math.floor(
-            exact
-        );
-
-
-    const leftover =
-        totalGrams -
-        full *
-        portionGrams;
-
-
-    document.getElementById(
-        "haveFullPortions"
-    ).textContent =
-        String(full);
-
-
-    document.getElementById(
-        "haveExactYield"
-    ).textContent =
-        formatNumber(
-            exact
-        ) +
-        " exact";
-
-
-    document.getElementById(
-        "haveLeftover"
-    ).textContent =
-        formatSmartWeight(
-            leftover
-        ) +
-        " left";
-}
-
-
-/* =========================
-   BATCH
-========================= */
-
-function setBatchMode(mode) {
-
-    document.getElementById(
-        "batchPortionsMode"
-    ).classList.remove("active");
-
-
-    document.getElementById(
-        "batchWeightMode"
-    ).classList.remove("active");
-
-
-    document.getElementById(
-        "batchPortionTab"
-    ).classList.remove("active");
-
-
-    document.getElementById(
-        "batchWeightTab"
-    ).classList.remove("active");
-
-
-    if (mode === "portions") {
-
-        document.getElementById(
-            "batchPortionsMode"
-        ).classList.add("active");
-
-
-        document.getElementById(
-            "batchPortionTab"
-        ).classList.add("active");
-
-    } else {
-
-        document.getElementById(
-            "batchWeightMode"
-        ).classList.add("active");
-
-
-        document.getElementById(
-            "batchWeightTab"
-        ).classList.add("active");
-    }
-}
-
-
-function runBatchPortions() {
-
-    const needed =
-        Number(
-            document.getElementById(
-                "batchNeededPortions"
-            ).value
-        );
-
-
-    const buffer =
-        Number(
-            document.getElementById(
-                "batchBuffer"
-            ).value
-        ) || 0;
-
-
-    const perBatch =
-        Number(
-            document.getElementById(
-                "batchPortionsPerBatch"
-            ).value
-        );
-
-
-    const perPan =
-        Number(
-            document.getElementById(
-                "batchPortionsPerPan"
-            ).value
-        );
-
-
-    if (
-        needed <= 0 ||
-        perBatch <= 0
-    ) {
-
-        return;
-    }
-
-
-    const target =
-        Math.ceil(
-            needed *
-            (
-                1 +
-                buffer / 100
-            )
-        );
-
-
-    const exactBatches =
-        target /
-        perBatch;
-
-
-    const fullBatches =
-        Math.ceil(
-            exactBatches
-        );
-
-
-    const actualProduction =
-        fullBatches *
-        perBatch;
-
-
-    const pans =
-        perPan > 0
-        ? Math.ceil(
-            actualProduction /
-            perPan
-        )
-        : 0;
-
-
-    document.getElementById(
-        "batchPortionBatches"
-    ).textContent =
-        String(
-            fullBatches
-        );
-
-
-    document.getElementById(
-        "batchPortionActual"
-    ).textContent =
-        actualProduction +
-        " portions";
-
-
-    document.getElementById(
-        "batchPortionPans"
-    ).textContent =
-        pans > 0
-        ? pans +
-          " pans / containers"
-        : "";
-
-
-    document.getElementById(
-        "batchPortionSummary"
-    ).innerHTML = `
-
-        <div class="batch-summary-row">
-
-            <div class="batch-summary-label">
-                TARGET
-            </div>
-
-            <div class="batch-summary-value">
-                ${target} portions
-            </div>
-
-        </div>
-
-
-        <div class="batch-summary-row">
-
-            <div class="batch-summary-label">
-                EXACT BATCHES
-            </div>
-
-            <div class="batch-summary-value">
-                ${formatNumber(exactBatches)}
-            </div>
-
-        </div>
-
-
-        <div class="batch-summary-row">
-
-            <div class="batch-summary-label">
-                OVERAGE
-            </div>
-
-            <div class="batch-summary-value">
-                ${
-                    actualProduction -
-                    target
-                } portions
-            </div>
-
-        </div>
-    `;
-}
-
-
-/*
-FIXED IN 0.13:
-
-BY WEIGHT now preserves the user's
-chosen output unit.
-
-25 kg needed / 6 kg batch
-= 5 batches
-= 30 kg actual
-= 5 kg overage
-
-instead of converting the display
-to pounds and ounces.
-*/
-
-function runBatchWeight() {
-
-    const needed =
-        Number(
-            document.getElementById(
-                "batchWeightNeeded"
-            ).value
-        );
-
-
-    const neededUnit =
-        document.getElementById(
-            "batchWeightNeededUnit"
-        ).value;
-
-
-    const perBatch =
-        Number(
-            document.getElementById(
-                "batchWeightPerBatch"
-            ).value
-        );
-
-
-    const perBatchUnit =
-        document.getElementById(
-            "batchWeightPerBatchUnit"
-        ).value;
-
-
-    if (
-        needed <= 0 ||
-        perBatch <= 0
-    ) {
-
-        return;
-    }
-
-
-    const neededGrams =
-        needed *
-        weightUnits[
-            neededUnit
-        ].grams;
-
-
-    const perBatchGrams =
-        perBatch *
-        weightUnits[
-            perBatchUnit
-        ].grams;
-
-
-    const exactBatches =
-        neededGrams /
-        perBatchGrams;
-
-
-    const fullBatches =
-        Math.ceil(
-            exactBatches
-        );
-
-
-    const actualGrams =
-        fullBatches *
-        perBatchGrams;
-
-
-    const overageGrams =
-        actualGrams -
-        neededGrams;
-
-
-    /*
-    Preserve TOTAL PRODUCT NEEDED unit
-    for final production display.
-    */
-
-    const actualInSelectedUnit =
-        actualGrams /
-        weightUnits[
-            neededUnit
-        ].grams;
-
-
-    const overageInSelectedUnit =
-        overageGrams /
-        weightUnits[
-            neededUnit
-        ].grams;
-
-
-    document.getElementById(
-        "batchWeightBatches"
-    ).textContent =
-        String(
-            fullBatches
-        );
-
-
-    document.getElementById(
-        "batchWeightActual"
-    ).textContent =
-        formatNumber(
-            actualInSelectedUnit
-        ) +
-        " " +
-        neededUnit;
-
-
-    document.getElementById(
-        "batchWeightOverage"
-    ).textContent =
-        formatNumber(
-            overageInSelectedUnit
-        ) +
-        " " +
-        neededUnit +
-        " above target";
-
-
-    document.getElementById(
-        "batchWeightSummary"
-    ).innerHTML = `
-
-        <div class="batch-summary-row">
-
-            <div class="batch-summary-label">
-                EXACT BATCHES
-            </div>
-
-            <div class="batch-summary-value">
-                ${formatNumber(exactBatches)}
-            </div>
-
-        </div>
-
-
-        <div class="batch-summary-row">
-
-            <div class="batch-summary-label">
-                TARGET
-            </div>
-
-            <div class="batch-summary-value">
-                ${formatNumber(needed)}
-                ${neededUnit}
-            </div>
-
-        </div>
-
-
-        <div class="batch-summary-row">
-
-            <div class="batch-summary-label">
-                ACTUAL
-            </div>
-
-            <div class="batch-summary-value">
-                ${formatNumber(actualInSelectedUnit)}
-                ${neededUnit}
-            </div>
-
-        </div>
-
-
-        <div class="batch-summary-row">
-
-            <div class="batch-summary-label">
-                OVERAGE
-            </div>
-
-            <div class="batch-summary-value">
-                ${formatNumber(overageInSelectedUnit)}
-                ${neededUnit}
-            </div>
-
-        </div>
-    `;
-}
-
-
-/* =========================
-   DISPLAY HELPERS
-========================= */
-
-function kitchenFormat(
-    result,
-    unit,
-    type
-) {
-
-    if (type === "weight") {
-
-        return formatPoundsOunces(
-            result *
-            weightUnits[
-                unit
-            ].grams
+    if (event.target.id) {
+        localStorage.setItem(
+            "prepmath-last-" + event.target.id,
+            event.target.value
         );
     }
+});
 
-
-    if (type === "volume") {
-
-        let ml =
-            result *
-            volumeUnits[
-                unit
-            ].ml;
-
-
-        if (
-            ml >=
-            volumeUnits.gal.ml
-        ) {
-
-            const gal =
-                Math.floor(
-                    ml /
-                    volumeUnits.gal.ml
-                );
-
-
-            ml -=
-                gal *
-                volumeUnits.gal.ml;
-
-
-            const qt =
-                ml /
-                volumeUnits.qt.ml;
-
-
-            return (
-                gal +
-                " gal " +
-                formatNumber(qt) +
-                " qt"
-            );
-        }
-
-
-        if (
-            ml >=
-            volumeUnits.qt.ml
-        ) {
-
-            const qt =
-                Math.floor(
-                    ml /
-                    volumeUnits.qt.ml
-                );
-
-
-            ml -=
-                qt *
-                volumeUnits.qt.ml;
-
-
-            const cups =
-                ml /
-                volumeUnits.cup.ml;
-
-
-            return (
-                qt +
-                " qt " +
-                formatFraction(cups) +
-                " cups"
-            );
-        }
-
-
-        if (
-            ml >=
-            volumeUnits.cup.ml
-        ) {
-
-            return (
-                formatFraction(
-                    ml /
-                    volumeUnits.cup.ml
-                ) +
-                " cups"
-            );
-        }
-
-
-        if (
-            ml >=
-            volumeUnits.tbsp.ml
-        ) {
-
-            return (
-                formatFraction(
-                    ml /
-                    volumeUnits.tbsp.ml
-                ) +
-                " tbsp"
-            );
-        }
-
-
-        return (
-            formatNumber(
-                ml /
-                volumeUnits.tsp.ml
-            ) +
-            " tsp"
-        );
+function restoreRememberedUnit(id) {
+    if (!prepSettings.rememberUnits) {
+        return false;
     }
 
+    const el = document.getElementById(id);
+    if (!el) return false;
 
-    return (
-        Math.round(result) +
-        (
-            unit === "f"
-            ? "°F"
-            : "°C"
-        )
+    const saved = localStorage.getItem(
+        "prepmath-last-" + id
     );
-}
-
-
-function scaleKitchenFormat(
-    value,
-    unit
-) {
-
-    if (unit === "lb") {
-
-        return formatPoundsOunces(
-            value *
-            weightUnits.lb.grams
-        );
-    }
-
-
-    if (unit === "oz") {
-
-        return formatPoundsOunces(
-            value *
-            weightUnits.oz.grams
-        );
-    }
-
 
     if (
-        unit === "cup" ||
-        unit === "tbsp" ||
-        unit === "tsp"
-    ) {
-
-        return (
-            formatFraction(value) +
-            " " +
-            unitLabel(unit)
-        );
-    }
-
-
-    return (
-        formatNumber(value) +
-        " " +
-        unitLabel(unit)
-    );
-}
-
-
-function formatPoundsOunces(
-    grams
-) {
-
-    if (
-        grams <= 0.000001
-    ) {
-
-        return "0 g";
-    }
-
-
-    const totalOunces =
-        grams /
-        weightUnits.oz.grams;
-
-
-    if (
-        totalOunces < 1
-    ) {
-
-        return (
-            formatNumber(grams) +
-            " g"
-        );
-    }
-
-
-    if (
-        totalOunces < 16
-    ) {
-
-        return (
-            formatNumber(
-                totalOunces
-            ) +
-            " oz"
-        );
-    }
-
-
-    const pounds =
-        Math.floor(
-            totalOunces /
-            16
-        );
-
-
-    const ounces =
-        totalOunces -
-        pounds *
-        16;
-
-
-    if (
-        ounces <
-        0.0001
-    ) {
-
-        return (
-            pounds +
-            " lb"
-        );
-    }
-
-
-    return (
-        pounds +
-        " lb " +
-        formatNumber(
-            ounces
-        ) +
-        " oz"
-    );
-}
-
-
-function formatSmartWeight(
-    grams
-) {
-
-    if (
-        grams <=
-        0.000001
-    ) {
-
-        return "0 g";
-    }
-
-
-    if (
-        grams >=
-        weightUnits.lb.grams
-    ) {
-
-        return formatPoundsOunces(
-            grams
-        );
-    }
-
-
-    if (
-        grams >=
-        weightUnits.oz.grams
-    ) {
-
-        return (
-            formatNumber(
-                grams /
-                weightUnits.oz.grams
-            ) +
-            " oz"
-        );
-    }
-
-
-    return (
-        formatNumber(grams) +
-        " g"
-    );
-}
-
-
-function referenceLine(
-    type,
-    from,
-    to
-) {
-
-    if (
-        type === "weight" &&
-        from === "lb" &&
-        to === "oz"
-    ) {
-        return "1 lb = 16 oz";
-    }
-
-
-    if (
-        type === "weight" &&
-        from === "oz" &&
-        to === "lb"
-    ) {
-        return "16 oz = 1 lb";
-    }
-
-
-    if (
-        type === "weight" &&
-        from === "kg" &&
-        to === "g"
-    ) {
-        return "1 kg = 1000 g";
-    }
-
-
-    if (
-        type === "weight" &&
-        from === "g" &&
-        to === "kg"
-    ) {
-        return "1000 g = 1 kg";
-    }
-
-
-    if (
-        type === "volume" &&
-        from === "qt" &&
-        to === "cup"
-    ) {
-        return "1 qt = 4 cups";
-    }
-
-
-    if (
-        type === "volume" &&
-        from === "gal" &&
-        to === "qt"
-    ) {
-        return "1 gal = 4 qt";
-    }
-
-
-    if (
-        type === "volume" &&
-        from === "cup" &&
-        to === "floz"
-    ) {
-        return "1 cup = 8 fl oz";
-    }
-
-
-    if (
-        type === "volume" &&
-        from === "tbsp" &&
-        to === "tsp"
-    ) {
-        return "1 tbsp = 3 tsp";
-    }
-
-
-    if (
-        type === "temperature"
-    ) {
-
-        return "Kitchen temperature conversion";
-    }
-
-
-    return "";
-}
-
-
-function unitLabel(unit) {
-
-    const labels = {
-
-        lb: "lb",
-        oz: "oz",
-        kg: "kg",
-        g: "g",
-
-        gal: "gal",
-        qt: "qt",
-        pt: "pt",
-
-        cup: "cups",
-
-        floz: "fl oz",
-        tbsp: "tbsp",
-        tsp: "tsp",
-
-        each: "each"
-
-    };
-
-
-    return (
-        labels[unit] ||
-        unit
-    );
-}
-
-
-function formatNumber(value) {
-
-    if (
-        !Number.isFinite(
-            value
+        saved &&
+        [...el.options].some(
+            option => option.value === saved
         )
     ) {
-
-        return "—";
+        el.value = saved;
+        return true;
     }
 
-
-    if (
-        Math.abs(
-            value -
-            Math.round(value)
-        ) <
-        0.000001
-    ) {
-
-        return String(
-            Math.round(
-                value
-            )
-        );
-    }
-
-
-    return value
-        .toFixed(4)
-        .replace(
-            /0+$/,
-            ""
-        )
-        .replace(
-            /\.$/,
-            ""
-        );
+    return false;
 }
 
+/* Apply defaults after the existing app initializes. */
+window.addEventListener("load", () => {
+    renderPrepSettings();
 
-function formatFraction(value) {
+    if (prepSettings.keepAwake) {
+        setWakeLock(true);
+    }
 
-    const whole =
-        Math.floor(
-            value
-        );
+    const fromUnit = document.getElementById("convertFromUnit");
+    const toUnit = document.getElementById("convertToUnit");
 
-
-    const decimal =
-        value -
-        whole;
-
-
-    const fractions = [
-
-        [0, ""],
-
-        [0.125, "1/8"],
-
-        [0.25, "1/4"],
-
-        [0.333333, "1/3"],
-
-        [0.375, "3/8"],
-
-        [0.5, "1/2"],
-
-        [0.625, "5/8"],
-
-        [0.666667, "2/3"],
-
-        [0.75, "3/4"],
-
-        [0.875, "7/8"],
-
-        [1, ""]
-
-    ];
-
-
-    let closest =
-        fractions[0];
-
-
-    let difference =
-        Math.abs(
-            decimal -
-            closest[0]
-        );
-
-
-    fractions.forEach(
-        fraction => {
-
-            const current =
-                Math.abs(
-                    decimal -
-                    fraction[0]
-                );
-
+    if (fromUnit && toUnit) {
+        if (!restoreRememberedUnit("convertFromUnit")) {
+            if (
+                convertType === "weight" &&
+                [...fromUnit.options].some(o => o.value === prepSettings.defaultWeight)
+            ) {
+                fromUnit.value = prepSettings.defaultWeight;
+            }
 
             if (
-                current <
-                difference
+                convertType === "volume" &&
+                [...fromUnit.options].some(o => o.value === prepSettings.defaultVolume)
             ) {
+                fromUnit.value = prepSettings.defaultVolume;
+            }
 
-                closest =
-                    fraction;
-
-
-                difference =
-                    current;
+            if (
+                convertType === "temperature" &&
+                [...fromUnit.options].some(o => o.value === prepSettings.defaultTemp)
+            ) {
+                fromUnit.value = prepSettings.defaultTemp;
             }
         }
-    );
 
-
-    if (
-        closest[0] === 1
-    ) {
-
-        return String(
-            whole + 1
-        );
+        restoreRememberedUnit("convertToUnit");
+        runConversion();
     }
+});
 
-
+document.addEventListener("visibilitychange", () => {
     if (
-        whole === 0 &&
-        closest[1]
+        document.visibilityState === "visible" &&
+        prepSettings.keepAwake
     ) {
-
-        return closest[1];
+        setWakeLock(true);
     }
+});
 
 
-    if (
-        closest[1] === ""
-    ) {
-
-        return String(
-            whole
-        );
-    }
 
 
-    return (
-        whole +
-        " " +
-        closest[1]
-    );
+
+/* =========================================================
+   0.22 RELEASE CANDIDATE
+   ========================================================= */
+
+function updateConnectionState() {
+    document.body.classList.toggle("offline", !navigator.onLine);
 }
 
+window.addEventListener("online", updateConnectionState);
+window.addEventListener("offline", updateConnectionState);
+window.addEventListener("load", updateConnectionState);
 
-/* =========================
-   STARTUP
-========================= */
-
-loadConvertUnits();
-
-runScale();
-
-runPortionNeed();
-
-runPortionHave();
-
-runBatchPortions();
-
-runBatchWeight();
-
-
-/* =========================
-   PWA SERVICE WORKER
-========================= */
-
-if (
-    "serviceWorker" in navigator
-) {
-
-    window.addEventListener(
-        "load",
-        function() {
-
-            navigator.serviceWorker
-                .register(
-                    "./service-worker.js"
-                )
-                .catch(
-                    function(error) {
-
-                        console.error(
-                            "PREP//MATH service worker failed:",
-                            error
-                        );
-                    }
-                );
-        }
+/* Prevent accidental double-tap zoom on calculator/action controls. */
+let prepLastTouchEnd = 0;
+document.addEventListener("touchend", function(event) {
+    const target = event.target.closest(
+        "button, .tool-card, .support-tier, .setting-row"
     );
+    if (!target) return;
+
+    const now = Date.now();
+    if (now - prepLastTouchEnd <= 280) {
+        event.preventDefault();
+    }
+    prepLastTouchEnd = now;
+}, { passive: false });
+
+/* Friendly fallback if an external support window is blocked. */
+function openCashAppSupport(amount) {
+    if (
+        typeof prepSettings !== "undefined" &&
+        prepSettings.haptics &&
+        "vibrate" in navigator
+    ) {
+        navigator.vibrate(18);
+    }
+
+    const cashTag = "secondwavey";
+    const url =
+        "https://cash.app/$" +
+        cashTag +
+        "/" +
+        encodeURIComponent(amount);
+
+    const opened = window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+    if (!opened) {
+        window.location.href = url;
+    }
 }
 
 </script>
-
 </body>
 </html>
